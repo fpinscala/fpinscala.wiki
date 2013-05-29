@@ -6,4 +6,8 @@ This is a wiki, so no need to ask for permission to edit, create, or rearrange c
 
 This guide is 'lazily evaluated', so if you go to add some content for the chapter, and the chapter page isn't there yet, go ahead and create it and add your content. 
 
+Chapters:
+
+* [Chapter 2: Getting started](/chapter-2-getting-started)
+
 TODO: do at least one chapter, drawing from forums and scala-functional to get some good questions.
