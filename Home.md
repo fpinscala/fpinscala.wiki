@@ -8,6 +8,6 @@ This guide is 'lazily evaluated', so if you go to add some content for the chapt
 
 Chapters:
 
-* [Chapter 2: Getting started](/chapter-2-getting-started)
+* [Chapter 2: Getting started](https://github.com/pchiusano/fpinscala/wiki/Chapter-2:-Getting-started)
 
 TODO: do at least one chapter, drawing from forums and scala-functional to get some good questions.
