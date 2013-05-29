@@ -5,9 +5,9 @@ Please help make this page into the very best resource for a reader of this chap
 ***
 
 __Contents__
-* [Exercises](#Exercises): Listing of exercises with exercise prompts, links to answers (including community provided alternate/corrected answers), and questions about exercises / answers / explanations
-* [FAQ](#FAQ): Questions related to the chapter content, but not associated with any particular exercise
-* [Links](#Links): Links to further reading, related to the content in this chapter
+* [Exercises](#exercises): Listing of exercises with exercise prompts, links to answers (including community provided alternate/corrected answers), and questions about exercises / answers / explanations
+* [FAQ](#faq): Questions related to the chapter content, but not associated with any particular exercise
+* [Links](#links): Links to further reading, related to the content in this chapter
 
 ### Exercises
 
