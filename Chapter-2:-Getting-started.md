@@ -2,6 +2,8 @@
 
 Please help make this page into the very best resource for a reader of this chapter of the book! You can add questions about the chapter's content or about a particular exercise (which you _or_ someone else can answer), link to alternate answers or relevant blog posts, or just help clean up and curate the content on this page. 
 
+Use this top section for any meta-discussion related to management of this wiki.
+
 ***
 
 __Contents__
