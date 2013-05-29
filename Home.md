@@ -8,6 +8,7 @@ This guide is 'lazily evaluated', so if you go to add some content for the chapt
 
 Chapters:
 
+* [Chapter 1: What is functional programming?](https://github.com/pchiusano/fpinscala/wiki/Chapter-1:-What-is-functional-programming%3F)
 * [Chapter 2: Getting started](https://github.com/pchiusano/fpinscala/wiki/Chapter-2:-Getting-started)
-
-TODO: do at least one chapter, drawing from forums and scala-functional to get some good questions.
+* [Chapter 3: Functional data structures](https://github.com/pchiusano/fpinscala/wiki/Chapter-3:-Functional-data-structures)
+* [Chapter 4: Handling errors without exceptions](https://github.com/pchiusano/fpinscala/wiki/Chapter-4:-Handling-errors-without-exceptions)
