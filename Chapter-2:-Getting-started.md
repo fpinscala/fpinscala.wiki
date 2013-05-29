@@ -11,6 +11,16 @@ __Contents__
 
 ### <a id="s1"/> Exercises
 
+#### Exercise 1
+
+Write a function to get the nth Fibonacci number. The first two Fibonacci numbers are 0 and 1, and the next number is always the sum of the previous two. Your definition should use a local tail-recursive function. (Note that the nth Fibonacci number has a closed form solution. Using that would be cheating; the point here is just to get some practice writing loops using tail-recursive functions.)
+
+``` scala
+def fib(n: Int): Int
+```
+
+[Official answer](/pchiusano/fpinscala/blob/master/answers/src/main/scala/fpinscala/gettingstarted/GettingStarted.scala#L37)
+
 ### <a id="s2"/> FAQ
 
 ### <a id="s3"/> Links
