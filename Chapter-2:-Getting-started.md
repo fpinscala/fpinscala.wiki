@@ -4,6 +4,15 @@ Please help make this page into the very best resource for a reader of this chap
 
 Use this top section for any meta-discussion related to management of this wiki.
 
+Unprocessed questions - 
+
+Are tail calls not optimized if the annotation not there? no, they still are, but compiler will not warn you if it can't TCO
+List of other annotation types? See scaladoc, can look at all subclasses of annotation 
+stylistically, when should you place the thing inside vs as a standalone function?
+binary search could use a comment
+could replace book answer for isSorted to use length < 2 || go(0)
+interesting fact a || go(x) is tail recursive, likewise for a && go(x)
+
 ***
 
 __Contents__
