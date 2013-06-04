@@ -6,12 +6,6 @@ Use this top section for any meta-discussion related to management of this wiki.
 
 Unprocessed questions - 
 
-Are tail calls not optimized if the annotation not there? no, they still are, but compiler will not warn you if it can't TCO
-List of other annotation types? See scaladoc, can look at all subclasses of annotation 
-stylistically, when should you place the thing inside vs as a standalone function?
-binary search could use a comment
-could replace book answer for isSorted to use length < 2 || go(0)
-interesting fact a || go(x) is tail recursive, likewise for a && go(x)
 
 ***
 
@@ -39,5 +33,17 @@ def isSorted[A](as: Array[A], gt: (A,A) => Boolean): Boolean
 [Official answer](https://github.com/pchiusano/fpinscala/blob/master/answers/src/main/scala/fpinscala/gettingstarted/GettingStarted.scala#L139)
 
 ### <a id="s2"/> FAQ
+
+##### Are tail calls optimized if the `@annotation.tailrec` annotation isn't there?
+They are still optimized, but the compiler won't warn you if it can't do the tail call optimization. 
+
+##### Is there a list of other annotation types somewhere? 
+See the [Scaladoc for the Annotation class](http://www.scala-lang.org/api/current/index.html#scala.annotation.Annotation), and expand the 'known subclasses section'. 
+
+##### Is the common style to define loops using local function, rather than a (private) standalone function? 
+Yes, this is much more common. There's no need to pollute the namespace with helper functions you aren't expecting to be called by anyone. 
+
+could replace book answer for isSorted to use length < 2 || go(0)
+interesting fact a || go(x) is tail recursive, likewise for a && go(x)
 
 ### <a id="s3"/> Links
