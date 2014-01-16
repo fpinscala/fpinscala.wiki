@@ -6,9 +6,13 @@ This is a wiki, so no need to ask for permission to edit, create, or rearrange c
 
 This guide is 'lazily evaluated', so if you go to add some content for the chapter, and the chapter page isn't there yet, go ahead and create it and add your content. 
 
-Chapters:
+__Chapters:__
 
 * [Chapter 1: What is functional programming?](https://github.com/pchiusano/fpinscala/wiki/Chapter-1:-What-is-functional-programming%3F)
 * [Chapter 2: Getting started](https://github.com/pchiusano/fpinscala/wiki/Chapter-2:-Getting-started)
 * [Chapter 3: Functional data structures](https://github.com/pchiusano/fpinscala/wiki/Chapter-3:-Functional-data-structures)
 * [Chapter 4: Handling errors without exceptions](https://github.com/pchiusano/fpinscala/wiki/Chapter-4:-Handling-errors-without-exceptions)
+
+__Official chapter notes:__
+
+These notes provide historical context, links to further reading, and additional discussion or connections to help tie the material we've covered in this book to the larger practice and research of the FP community. If you're interested, we encourage you to do some Wikipedia surfing and further exploration using some of the content covered here as a branching-off point.
