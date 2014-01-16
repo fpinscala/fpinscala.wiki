@@ -56,9 +56,9 @@ f2 = 97
 magicValue = 42 
 ```
 
-Since `magicValue` is not exported, it will not be visible to users of this module. See the [Haskell wikibook](http://en.wikibooks.org/wiki/Haskell/Modules#Exporting) for more information about importing and exporting. 
+***
 
-----
+Since `magicValue` is not exported, it will not be visible to users of this module. See the [Haskell wikibook](http://en.wikibooks.org/wiki/Haskell/Modules#Exporting) for more information about importing and exporting.
 
 Type application is left-associative, so `Foo x y z` is the same as `((Foo x) y) z`. Unlike Scala, type constructors in Haskell are _curried_ by default. We do not need to do anything special to partially apply a type constructor, we just leave off some of the arguments (recall the type-lambda trick we introduced in chapter 11 when giving the `Monad` instance for `State`.) We'll see how this comes in handy later, when giving the `Monad` instance for `State`.
 
@@ -154,7 +154,7 @@ There is also a data type, `Either` in Haskell, with the same constructors as Sc
 data Either a b = Left a | Right b
 ```
 
-----
+***
 
 #### List syntax and higher order functions ####
 
