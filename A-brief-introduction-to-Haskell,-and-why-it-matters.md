@@ -43,7 +43,7 @@ Since Haskell is pure, it uses an `IO` type to represent computations that may i
 * `Map[String,Map[K,V]]` vs `Map String (Map k v)`: In Haskell, type variables must begin with a lowercase letter. Names starting with uppercase are reserved for concrete types and data constructor names. 
 
 ***
-_Modules with explicit export lists_: All values and types declared inside a Haskell module are public by default. If you wish to make some of these private, you can declare the module with an explicit _export list_, and simply avoid mentioning any private functions you don't want others to use. For example:
+__Modules with explicit export lists__: All values and types declared inside a Haskell module are public by default. If you wish to make some of these private, you can declare the module with an explicit _export list_, and simply avoid mentioning any private functions you don't want others to use. For example:
 
 ``` Haskell
 module TopSecret (f1, f2) where
