@@ -16,3 +16,8 @@ __Contents__
 ### <a id="s2"/> FAQ
 
 ### <a id="s3"/> Links
+
+More links on the algebra of data types:
+
+* [Species and Functors and Types, Oh My!](http://www.cis.upenn.edu/~byorgey/papers/species-pearl.pdf)
+* [Clowns to the left of me, jokers to the right](http://personal.cis.strath.ac.uk/~conor/Dissect.pdf)
