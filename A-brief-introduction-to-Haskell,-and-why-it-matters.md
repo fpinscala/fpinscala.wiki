@@ -121,7 +121,7 @@ headOption (Cons h t) = Some h
 Pattern matching forces evaluation of the expression being matched (here, the argument to `headOption`), though the expression is only forced to a depth needed to resolve which branch to take. Thus, `headOption` works fine for an infinite list.
 
 ***
-_Haskell record syntax:_ If you want to name the arguments to a data constructor, you can just write functions, for instance (note these are partial functions which generate a pattern match error at runtime if given `Nil`):
+__Haskell record syntax:__ If you want to name the arguments to a data constructor, you can just write functions, for instance (note these are partial functions which generate a pattern match error at runtime if given `Nil`):
 
 ```Haskell
 head (Cons h _) = h 
@@ -137,13 +137,12 @@ data List a = Nil | Cons { head :: a, tail :: List a }
 This is the same `List` type but the `{ head :: a, tail :: List a }` instructs the compiler to generate the `head` and `tail` accessors. Because this simple scheme puts accessors into the module namespace, you cannot have two data constructors with a same-named argument. There are various proposals to improve on this.
 
 _Note:_ Haskell does not support ad hoc name overloading like Scala, as this doesn't play nicely with currying by default.
-
 ***
 
 Rather than having `Nil` 'extend' `List[Nothing]`, Haskell has proper _universally quantified types_. The type of the value `Nil` is `forall a . List a`, which means that we can treat `Nil` as a `List Int`, a `List String`, and so on, for any choice of `a`.
 
 ***
-_Haskell Option and Either types:_ The Haskell standard library contains an implementation of `Option`, although the type is called `Maybe`, and its constructors are called `Nothing` and `Just` instead of `None` and `Some`:
+__Haskell Option and Either types:__ The Haskell standard library contains an implementation of `Option`, although the type is called `Maybe`, and its constructors are called `Nothing` and `Just` instead of `None` and `Some`:
 
 ```Haskell
 data Maybe a = Nothing | Just a
@@ -154,6 +153,7 @@ There is also a data type, `Either` in Haskell, with the same constructors as Sc
 ```Haskell
 data Either a b = Left a | Right b
 ```
+
 ***
 
 #### List syntax and higher order functions ####
