@@ -42,9 +42,8 @@ Since Haskell is pure, it uses an `IO` type to represent computations that may i
 * `Map[String,Double]` vs `Map String Double`
 * `Map[String,Map[K,V]]` vs `Map String (Map k v)`: In Haskell, type variables must begin with a lowercase letter. Names starting with uppercase are reserved for concrete types and data constructor names. 
 
-#### Sidebar: Modules with explicit export lists
-
-All values and types declared inside a Haskell module are public by default. If you wish to make some of these private, you can declare the module with an explicit _export list_, and simply avoid mentioning any private functions you don't want others to use. For example:
+***
+_Modules with explicit export lists_: All values and types declared inside a Haskell module are public by default. If you wish to make some of these private, you can declare the module with an explicit _export list_, and simply avoid mentioning any private functions you don't want others to use. For example:
 
 ``` Haskell
 module TopSecret (f1, f2) where
@@ -121,9 +120,8 @@ headOption (Cons h t) = Some h
 
 Pattern matching forces evaluation of the expression being matched (here, the argument to `headOption`), though the expression is only forced to a depth needed to resolve which branch to take. Thus, `headOption` works fine for an infinite list.
 
-#### Sidebar: Haskell record syntax
-
-If you want to name the arguments to a data constructor, you can just write functions, for instance (note these are partial functions which generate a pattern match error at runtime if given `Nil`):
+***
+_Haskell record syntax:_ If you want to name the arguments to a data constructor, you can just write functions, for instance (note these are partial functions which generate a pattern match error at runtime if given `Nil`):
 
 ```Haskell
 head (Cons h _) = h 
@@ -140,9 +138,12 @@ This is the same `List` type but the `{ head :: a, tail :: List a }` instructs t
 
 _Note:_ Haskell does not support ad hoc name overloading like Scala, as this doesn't play nicely with currying by default.
 
+***
+
 Rather than having `Nil` 'extend' `List[Nothing]`, Haskell has proper _universally quantified types_. The type of the value `Nil` is `forall a . List a`, which means that we can treat `Nil` as a `List Int`, a `List String`, and so on, for any choice of `a`.
 
-#### Sidebar: Haskell Option and Either types: The Haskell standard library contains an implementation of `Option`, although the type is called `Maybe`, and its constructors are called `Nothing` and `Just` instead of `None` and `Some`:
+***
+_Haskell Option and Either types:_ The Haskell standard library contains an implementation of `Option`, although the type is called `Maybe`, and its constructors are called `Nothing` and `Just` instead of `None` and `Some`:
 
 ```Haskell
 data Maybe a = Nothing | Just a
@@ -153,7 +154,6 @@ There is also a data type, `Either` in Haskell, with the same constructors as Sc
 ```Haskell
 data Either a b = Left a | Right b
 ```
-
 ***
 
 #### List syntax and higher order functions ####
