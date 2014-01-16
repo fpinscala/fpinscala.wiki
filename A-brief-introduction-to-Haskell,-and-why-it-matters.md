@@ -106,6 +106,8 @@ data Option a -- alternate style
 
 An ADT is introduced with the keyword `data`, followed by the name of the type, followed by a list of type parameter names separated by spaces, followed by an `=`, then a list of data constructors separated by `|`. Each data constructor must start with an uppercase letter (exception: constructors starting with `:` are allowed, and are useful for infix 'operator' data constructors), and as with function application we just separate the arguments of the data constructor by spaces, using parentheses for grouping. Note that data constructor arguments are unnamed, we give only their types. There is a limited form of named accessors in Haskell; see the sidebar below.
 
+Rather than having `Nil` 'extend' `List[Nothing]`, Haskell has proper _universally quantified types_. The type of the value `Nil` is `forall a . List a`, which means that we can treat `Nil` as a `List Int`, a `List String`, and so on, for any choice of `a`.
+
 _Note:_ Haskell also includes a feature called generalized algebraic data types (GADTs), which have a slightly different syntax. GADTs are quite powerful and come up a lot when designing embedded domain specific languages. See the Haskell Wikibook for more information. 
 
 As mentioned above, data constructors in Haskell are lazy by default. We could use the `List` data type above to construct an infinite sequence, much like we did for `Stream` in chapter 5.
@@ -139,10 +141,7 @@ This is the same `List` type but the `{ head :: a, tail :: List a }` instructs t
 _Note:_ Haskell does not support ad hoc name overloading like Scala, as this doesn't play nicely with currying by default.
 ***
 
-Rather than having `Nil` 'extend' `List[Nothing]`, Haskell has proper _universally quantified types_. The type of the value `Nil` is `forall a . List a`, which means that we can treat `Nil` as a `List Int`, a `List String`, and so on, for any choice of `a`.
-
-***
-__Haskell Option and Either types:__ The Haskell standard library contains an implementation of `Option`, although the type is called `Maybe`, and its constructors are called `Nothing` and `Just` instead of `None` and `Some`:
+Note that the Haskell standard library contains an implementation of `Option`, although the type is called `Maybe`, and its constructors are called `Nothing` and `Just` instead of `None` and `Some`:
 
 ```Haskell
 data Maybe a = Nothing | Just a
@@ -153,8 +152,6 @@ There is also a data type, `Either` in Haskell, with the same constructors as Sc
 ```Haskell
 data Either a b = Left a | Right b
 ```
-
-***
 
 #### List syntax and higher order functions ####
 
