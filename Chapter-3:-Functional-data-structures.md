@@ -9,13 +9,22 @@ Use this top section for any meta-discussion related to management of this wiki.
 __Contents__
 * [Exercises](#s1): Listing of exercises with exercise prompts, links to answers (including community provided alternate/corrected answers), and questions about exercises / answers / explanations
 * [FAQ](#s2): Questions related to the chapter content, but not associated with any particular exercise
-* [Links](#s3): Links to further reading, related to the content in this chapter
+* [Notes](#s3): Official chapter notes and discussion about chapter content
+* [Links](#s4): Links to further reading, related to the content in this chapter
 
 ### <a id="s1"/> Exercises
 
 ### <a id="s2"/> FAQ
 
-### <a id="s3"/> Links
+### <a id="s2"/> Notes
+
+Things to mention -
+
+* Purely functional data structures. Link to Okasaki. Basic principles, using more treelike data structures. Also mention that reasoning about complexity in a persistent context is different. Amortized analysis doesn't work same way, need to distribute work more evenly. Link to finger trees.
+* The algebraic in algebraic data types.
+* Notes on type inference, HM
+
+### <a id="s4"/> Links
 
 More links on the algebra of data types:
 
