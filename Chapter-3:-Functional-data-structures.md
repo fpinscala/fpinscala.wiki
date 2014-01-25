@@ -23,6 +23,7 @@ Things to mention -
 * Purely functional data structures. Link to Okasaki. Basic principles, using more treelike data structures. Also mention that reasoning about complexity in a persistent context is different. Amortized analysis doesn't work same way, need to distribute work more evenly. Link to finger trees.
 * The algebraic in algebraic data types.
 * Notes on type inference, HM
+* Probably should mention zippers, which are also a nice window into ADTs, differentiating data types
 
 ### <a id="s4"/> Links
 
