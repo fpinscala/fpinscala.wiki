@@ -19,5 +19,7 @@ __Contents__
 ### <a id="s3"/> Notes
 
 Todo: mention partiality, dependent types, and total functional programming.
+Better explanation of `[B >: A]` variance annotations, positive and negative position.
+More on for comprehension desugaring, full explanation
 
 ### <a id="s4"/> Links
