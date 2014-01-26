@@ -9,10 +9,15 @@ Use this top section for any meta-discussion related to management of this wiki.
 __Contents__
 * [Exercises](#s1): Listing of exercises with exercise prompts, links to answers (including community provided alternate/corrected answers), and questions about exercises / answers / explanations
 * [FAQ](#s2): Questions related to the chapter content, but not associated with any particular exercise
-* [Links](#s3): Links to further reading, related to the content in this chapter
+* [Notes](#s3): Official chapter notes and discussion about chapter content
+* [Links](#s4): Links to further reading, related to the content in this chapter
 
 ### <a id="s1"/> Exercises
 
 ### <a id="s2"/> FAQ
 
-### <a id="s3"/> Links
+### <a id="s3"/> Notes
+
+Todo: mention partiality, dependent types, and total functional programming.
+
+### <a id="s4"/> Links
