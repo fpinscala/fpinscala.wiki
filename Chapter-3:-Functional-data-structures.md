@@ -16,7 +16,7 @@ __Contents__
 
 ### <a id="s2"/> FAQ
 
-### <a id="s2"/> Notes
+### <a id="s3"/> Notes
 
 Things to mention -
 
