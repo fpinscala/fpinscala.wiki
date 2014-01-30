@@ -22,5 +22,6 @@ __Contents__
 
 TODO: Mention tying the knot. Generally don't rely on sharing like this, since it's quite fragile.
 More on corecursion, guarded recursion, etc.
+Mention skip nodes, stream fusion
 
 ### <a id="s4"/> Links
