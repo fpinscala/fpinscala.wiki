@@ -165,10 +165,10 @@ foldRight f z xs = case xs of
 
 -- signature not needed (see sidebar)
 takeWhile f xs = 
-  foldRight (\h t -> if f h then h : t else []) f xs 
+  foldRight (\h t -> if f h then h : t else []) [] xs 
 
 takeWhile' f = 
-  foldRight (\h t -> if f h then h : t else [])
+  foldRight (\h t -> if f h then h : t else []) []
 ```
 
 _Note:_ In the Haskell standard library, `foldRight` is called `foldr` and `foldLeft` is called `foldl`. 
