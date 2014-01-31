@@ -276,7 +276,7 @@ instance Monoid Int where
   mappend = (*)
 ```
 
-In these situations, we can do one of two things. We can switch to using values to represent the class. For `Monoid`, we can create a type with a single data constructor, containing the identity and the operation:[1]
+In these situations, we can do one of two things. We can switch to using values to represent the class. For `Monoid`, we can create a type with a single data constructor, containing the identity and the operation:
 
 _Note:_ By convention, data types with a single constructor usually give the constructor the same name as the type. 
 
