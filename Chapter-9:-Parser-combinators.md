@@ -20,7 +20,7 @@ __Contents__
 
 ### <a id="s3"/> Notes
 
-TODO: Discussion of algebraic design, and different approaches to functional design. Mention denotational design, link to Conal's work, blog, and typeclass morphisms, also mention denotational semantics. Emphasize 'no right answer', and the lines between design styles often blur.
+TODO: Discussion of algebraic design, and different approaches to functional design. Discussion the CT view that an object is defined by its relationship to other objects, not its 'internal' structure. Mention denotational design, link to Conal's work, blog, and typeclass morphisms, also mention denotational semantics. Emphasize 'no right answer', and the lines between design styles often blur.
 
 ##### Design issues in parser combinator libraries
 
