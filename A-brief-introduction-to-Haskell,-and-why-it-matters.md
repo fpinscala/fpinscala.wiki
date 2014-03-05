@@ -4,7 +4,9 @@
 
 Haskell is a purely functional language. Unlike Scala, there is no escape hatch--if you want to write imperative code in Haskell, you are forced to use the techniques discussed in part 4--the `IO` and `ST` monads, and/or a higher-level library built atop these data types, like the streaming library we discussed in chapter 15. (Technically, Haskell does include some functions, like `unsafePerformIO`, that allow you to subvert its purity. But these functions are used extremely rarely, as they don't mix well with Haskell's laziness.) This lack of escape hatch has been one reason why many discoveries of how to write functional programs have come from the Haskell community--in Haskell, the question, "how do I express this program using pure functions?" is not merely an intellectual exercise, it is a prerequisite to getting anything done!
 
-Notably, Haskell is also _lazy by default_. As we discussed in chapter 5, Scala (and most other languages) by default evaluate function arguments _before_ calling the function. In Haskell, arguments are by default passed unevaluated and data constructors are lazy by default. This is a very different model of computation than a strict language, and reasoning about performance in Haskell is different than in a strict language. There are benefits to the Haskell model (we discussed some of these benefits in chapter 5), though if you do start Haskell programming, _take the time to fully understand Haskell's evaluation model and incorporate it into your thinking_.
+Notably, Haskell is also _lazy by default_. As we discussed in chapter 5, Scala (and most other languages) by default evaluate function arguments _before_ calling the function. In Haskell, arguments are by default passed unevaluated and data constructors are also lazy. This is a very different model of computation than a strict language, and reasoning about performance in Haskell is different than in a strict language. There are benefits to the Haskell model (we discussed some of these benefits in chapter 5), though if you do start Haskell programming, _take the time to fully understand Haskell's evaluation model and incorporate it into your thinking_.
+
+_Note:_ To be a bit more precise, the Haskell standard does not technically dictate that all functions be call-by-need (lazy) and the compiler/runtime is free to do more strict evaluation so long as this does not affect program behavior. As a general rule, though, call-by-need evaluation provides a reasonable mental model for how Haskell programs are executed.
 
 We won't talk too much more about Haskell's laziness in this appendix, but follow some of the links at the end for more information.
 
@@ -134,9 +136,9 @@ Haskell provides some syntax sugar which generates these functions for you:
 data List a = Nil | Cons { head :: a, tail :: List a }
 ```
 
-This is the same `List` type but the `{ head :: a, tail :: List a }` instructs the compiler to generate the `head` and `tail` accessors. Because this simple scheme puts accessors into the module namespace, you cannot have two data constructors with a same-named argument. There are various proposals to improve on this.
+This is the same `List` type but the `{ head :: a, tail :: List a }` instructs the compiler to generate the `head` and `tail` accessors. Because this simple scheme puts accessors into the module namespace, you cannot have two data constructors in the same module with a same-named argument. There are various proposals to improve on this.
 
-_Note:_ Haskell does not support ad hoc name overloading like Scala, as this doesn't play nicely with currying by default.
+_Note:_ Haskell does not support ad hoc name overloading like Scala.
 ***
 
 Note that the Haskell standard library contains an implementation of `Option`, although the type is called `Maybe`, and its constructors are called `Nothing` and `Just` instead of `None` and `Some`:
@@ -175,7 +177,7 @@ _Note:_ In the Haskell standard library, `foldRight` is called `foldr` and `fold
 
 _Note:_ Haskell is fully inferred, unlike Scala, so type annotations are generally not needed anywhere, not even for top-level function declarations (though it is considered good style to include them). 
 
-This snippet again shows a few new things. Let's start by looking at the type signature. What's with all the `->` symbols? Functions in Haskell are curried by default. Although we can write `(Int,Int) -> Int`, for the type of a function that expects a pair of integers and returns an `Int`, we almost always work with curried functions in Haskell. The `->` operator is right-associative, so the type `(a -> b -> b) -> b -> List a -> b` can be read the same way you'd read the Scala signature:
+This snippet again shows a few new things. Let's start by looking at the type signature. What's with all the `->` symbols? Functions in Haskell are curried by default. Although we can write `(Int,Int) -> Int`, for the type of a function that expects a pair of integers and returns an `Int`, we almost always work with curried functions in Haskell and the language has special support for interpreting curried function application efficiently. The `->` operator is right-associative, so the type `(a -> b -> b) -> b -> List a -> b` can be read the same way you'd read the Scala signature:
 
 ```Scala
 def foldRight[A,B](f: (A,B) => B, z: B, xs: List[A]): B
@@ -257,10 +259,8 @@ strength a fb = fmap (\b -> (a,b)) fb
 -- strength a = fmap (\b -> (a,b)) 
 ```
 
-Notice the call to `fmap` in the implementation doesn't say which `Functor` instance it is referring to! Instances are unnamed and the correct instance will be chosen based on type--for instance, when calling `strength 1 ["a", "b", "c"]`, the `Functor` for list will be supplied automatically. Although Haskell frees the programmer from having to explicitly pass instances around in the program, because instances are not first-class values and are selected based on _type_, we are limited to supplying at most one instance for a given type. For instance, we can imagine multiple `Monoid` instances on `Int`, one for addition, and one for multiplication. If `Monoid` is formulated as a `class`, we can't give both instances, as they overlap:[1]
+Notice the call to `fmap` in the implementation doesn't say which `Functor` instance it is referring to! Instances are unnamed and the correct instance will be chosen based on type--for instance, when calling `strength 1 ["a", "b", "c"]`, the `Functor` for list will be supplied automatically. Although Haskell frees the programmer from having to explicitly pass instances around in the program, because instances are not first-class values and are selected based on _type_, we are limited to supplying at most one instance for a given type. For instance, we can imagine multiple `Monoid` instances on `Int`, one for addition, and one for multiplication. If `Monoid` is formulated as a `class`, we can't give both instances, as they overlap:
   
-_Note:_ No one particularly likes the names `mempty` and `mappend`, as they sound a little too specific to lists, but these are the names used in the Haskell standard library definition of `Monoid`.
-
 ```Haskell
 class Monoid a where
   mempty :: a
@@ -268,7 +268,7 @@ class Monoid a where
 
 instance Monoid Int where
   mempty = 0
-  mappend = (+) ~ Syntax for referencing an infix operator
+  mappend = (+) -- Syntax for referencing an infix operator
 
 -- Not legal! Overlapping instance
 instance Monoid Int where
@@ -276,7 +276,18 @@ instance Monoid Int where
   mappend = (*)
 ```
 
-In these situations, we can do one of two things. We can switch to using values to represent the class. For `Monoid`, we can create a type with a single data constructor, containing the identity and the operation:
+_Note:_ No one particularly likes the names `mempty` and `mappend`, as they sound a little too specific to lists, but these are the names used in the Haskell standard library definition of `Monoid`.
+
+If both these instances were defined, we would have no way of distinguishing which one was intended at the call site of a function like `foldMap`:
+
+```Haskell
+foldMap :: Monoid m => (a -> m) -> [a] -> m -- only takes two arguments, no way to specify the instance!
+foldMap f = foldr mappend mempty . map f
+```
+
+_Note_: Haskell's restriction on overlapping instances does come with another benefit. If we have two `Map k v` values (Haskell's ordered map implementation), it is safe to assume that both maps were ordered using the same `Ord k` instance (`Ord` is Haskell's typeclass for specifying ordering). This is not in general a safe assumption to make in Scala, as the maps may have been built by two different pieces of code, each of which locally used a different instance of `Ordering` (the Scala trait for specifying ordering).
+
+In situations where we might otherwise define multiple overlapping instances, we can do one of two things. We can switch to using ordinary values to represent the class. For `Monoid`, we can create a type with a single data constructor, containing the identity and the operation:
 
 _Note:_ By convention, data types with a single constructor usually give the constructor the same name as the type. 
 
