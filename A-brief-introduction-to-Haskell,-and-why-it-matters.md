@@ -166,7 +166,7 @@ foldRight f z xs = case xs of
   [] -> z
   h:t -> f h (foldRight f z t)
 
--- signature not needed (see sidebar)
+-- signature not needed (see note below)
 takeWhile f xs = 
   foldRight (\h t -> if f h then h : t else []) [] xs 
 
