@@ -362,7 +362,7 @@ def main = for {
   _ <- putStr("Echo-inator v2.0")
   s <- readLine
   _ <- putStr(s)
-} yield s
+} yield ()
 ```
 
 ## Conclusion ##
