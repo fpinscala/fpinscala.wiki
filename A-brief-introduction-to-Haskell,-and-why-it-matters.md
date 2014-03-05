@@ -341,18 +341,18 @@ Haskell also includes an analogue of for-comprehension syntax, called `do`-notat
 ```Haskell
 main :: IO () 
 main = do 
-  printLn "Echo-inator v2.0" 
+  putStr "Echo-inator v2.0" 
   s <- readLine
-  printLn s
+  putStr s
 ```
 
 This is equivalent to: 
 
 ```Scala
 main = 
-  putStr "Echo-inator v2.0" >>= \_ ->   
+  putStr "Echo-inator v2.0" >>= \_ -> -- As in Scala, we use '_' for an ignored function parameter
   readLine >>= \s -> 
-  printLn s
+  putStr s
 ```
 
 Unlike Scala's `for` comprehensions, we aren't required to end with a `yield`, and we don't have to extract a value from each monadic expression in the `do` block. Here's the equivalent Scala:
