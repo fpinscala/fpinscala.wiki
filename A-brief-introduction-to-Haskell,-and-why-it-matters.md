@@ -348,7 +348,7 @@ main = do
 
 This is equivalent to: 
 
-```Scala
+```Haskell
 main = 
   putStr "Echo-inator v2.0" >>= \_ -> -- As in Scala, we use '_' for an ignored function parameter
   readLine >>= \s -> 
