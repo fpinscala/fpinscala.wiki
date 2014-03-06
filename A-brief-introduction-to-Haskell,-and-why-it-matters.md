@@ -307,8 +307,8 @@ instance Monoid Sum where
   mappend (Sum a) (Sum b) = Sum (a + b)
 
 instance Monoid Product where
-  mempty = Sum 1
-  mappend (Sum a) (Sum b) = Sum (a * b)
+  mempty = Product 1
+  mappend (Product a) (Product b) = Product (a * b)
 ```
 
 Note that `newtype Sum = Sum Int` behaves just like `data Sum = Sum Int`, but its runtime representation is the same as whatever is inside the newtype, in this case `Int`.
