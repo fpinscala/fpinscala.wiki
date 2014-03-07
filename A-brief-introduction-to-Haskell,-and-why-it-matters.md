@@ -367,4 +367,4 @@ def main = for {
 
 ## Conclusion ##
 
-This appendix has only scratched the surface of Haskell, but should provide you with a foundation for reading papers, blog posts, and other resources that use Haskell. We recommend the [Haskell Wikibook](http://en.wikibooks.org/wiki/Haskell/) as a good reference for learning more of the details of Haskell's syntax.
+This appendix has only scratched the surface of Haskell, but should provide you with a foundation for reading papers, blog posts, and other resources that use Haskell. We recommend the [Haskell Wikibook](http://en.wikibooks.org/wiki/Haskell) as a good reference for learning more of the details of Haskell's syntax.
