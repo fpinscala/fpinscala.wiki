@@ -330,7 +330,7 @@ data State s a = State { runState :: s -> (a, s) }
 
 instance Monad (State s) where
   return a = State $ \s -> (a, s) 
-  a >>= f = State $ \s0 -> case runState a f of
+  a >>= f = State $ \s0 -> case runState a s0 of
     (ar, s1) -> runState (f ar) s1 
 ```
 
