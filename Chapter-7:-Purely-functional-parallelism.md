@@ -28,4 +28,25 @@ Note that because Scala is a strict-by-default language, being more explicit abo
 
 This style of library isn't particularly good at expressing _pipeline parallelism_ that's possible when transforming streams of data. For instance, if we have a `Stream[Int]` of 10000 items, and we wish to square each value, then compute a running sum of the squared values, there is a potential for parallelism--as we are squaring values, we can be passing the squared values off to another consumer that is emitting the running sum of the values it receives. We'll be discussing stream processing and pipeline parallelism more in part 4. 
 
+#### Notes about map fusion ####
+
+We noted in this chapter that one of our laws for `Par`, sometimes called _map fusion_, can be used as an optimization:
+
+```Scala
+map(map(y)(g))(f) == map(y)(f compose g)
+```
+
+That is, rather than spawning a separate parallel computation to compute the second mapping, we can fold it into the first mapping. We mentioned that our representation of `Par` doesn't allow for this, as it's too 'opaque'. If we make `Par` a proper data type and give it constructors that we can pattern match on, then it's easy to implement map fusion:
+
+```Scala
+trait Par[+A] {
+  def map[B](f: A => B): Par[B] = this match {
+    case MapPar(p, g) => MapPar(p, g andThen f)
+    case _ => MapPar(
+  }
+case class MapPar[A,+B](par: Par[A], f: A => B) extends Par[B]
+```
+
+Baking ad hoc optimization rules like this into our data type works, but it can sometimes get unwieldy, and it's not very modular (we don't get to reuse code if there's some other data type needing similar optimizations). There are various ways of factoring out these sorts of optimizations so our core data type (be it `Par` or some other type) stays clean, and the optimization is handled as a separate concern. Edward Kmett has a nice [blog series discussing this approach](http://comonad.com/reader/2011/free-monads-for-less/). Before embarking on that series you'll need to be familiar with the content in part 3 of this book, and you should read [the Haskell appendix](https://github.com/pchiusano/fpinscala/wiki/A-brief-introduction-to-Haskell,-and-why-it-matters) as well.
+
 ### <a id="s4"/> Links
