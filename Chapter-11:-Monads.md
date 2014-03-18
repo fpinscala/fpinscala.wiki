@@ -23,3 +23,5 @@ __Contents__
 TODO: Discuss different formulations of monad laws
 
 ### <a id="s4"/> Links
+
+* [The essence of functional programming](http://www.eliza.ch/doc/wadler92essence_of_FP.pdf)
