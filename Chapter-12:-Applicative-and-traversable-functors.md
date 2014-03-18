@@ -23,3 +23,4 @@ __Contents__
 TODO: Discuss ways of converting between validation and regular either-style error handling
 
 ### <a id="s4"/> Links
+* [Applicative Programming with Effects](http://www.soi.city.ac.uk/~ross/papers/Applicative.html)
