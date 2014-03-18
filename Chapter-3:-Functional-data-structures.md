@@ -27,6 +27,9 @@ Things to mention -
 
 ### <a id="s4"/> Links
 
+* [Object-Oriented Programming Versus
+Abstract Data Types](http://www.cs.utexas.edu/users/wcook/papers/OOPvsADT/CookOOPvsADT90.pdf)
+
 More links on the algebra of data types:
 
 * [Species and Functors and Types, Oh My!](http://www.cis.upenn.edu/~byorgey/papers/species-pearl.pdf)
