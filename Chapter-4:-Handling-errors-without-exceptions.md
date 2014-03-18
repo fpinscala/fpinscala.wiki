@@ -44,3 +44,4 @@ def orElse[B >: A](o: Option[B]): Option[B]
 ```
 
 ### <a id="s4"/> Links
+* [Total Functional Programming](http://www.jucs.org/jucs_10_7/total_functional_programming/jucs_10_07_0751_0768_turner.pdf)
