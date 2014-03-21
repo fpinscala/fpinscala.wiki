@@ -20,7 +20,7 @@ __Contents__
 
 ### <a id="s3"/> Notes
 
-TODO: Discuss ways of converting between validation and regular either-style error handling
+TODO: Discuss ways of converting between validation and regular either-style error handling, alternate formulations of laws, links to applicative paper, essence of iterator, alternate ways of representing applicative.
 
 ### <a id="s4"/> Links
 * [Applicative Programming with Effects](http://www.soi.city.ac.uk/~ross/papers/Applicative.html)
