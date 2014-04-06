@@ -22,4 +22,6 @@ __Contents__
 
 TODO: Discuss various ways of representing Free, with and without FlatMap constructor. Mention Coyoneda. Also general concept of free-ness, Kan extensions.
 
+Mention that Scala lacks first class universally quantified functions, necessity of `~>` type.
+
 ### <a id="s4"/> Links
