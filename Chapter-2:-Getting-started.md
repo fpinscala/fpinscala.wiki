@@ -12,7 +12,7 @@ Unprocessed questions -
 __Contents__
 * [Exercises](#s1): Listing of exercises with exercise prompts, links to answers (including community provided alternate/corrected answers), and questions about exercises / answers / explanations
 * [FAQ](#s2): Questions related to the chapter content, but not associated with any particular exercise
-* [Links](#s3): Links to further reading, related to the content in this chapter
+* [Notes](#s3): Chapter notes and links to further reading related to the content in this chapter
 
 ### <a id="s1"/> Exercises
 
@@ -46,4 +46,38 @@ Yes, this is much more common. There's no need to pollute the namespace with hel
 could replace book answer for isSorted to use length < 2 || go(0)
 interesting fact a || go(x) is tail recursive, likewise for a && go(x)
 
-### <a id="s3"/> Links
+### <a id="s3"/> Notes
+
+{Scala documentation}
+We assume in this chapter that you have the Scala compiler and interpreter already up and running. See [the documentation page of Scala's website](http://www.scala-lang.org/documentation/) for more details about how to get Scala set up and links to lots of supplementary material about Scala itself.
+
+#### Factorial and Fibonacci ####
+
+{factorial} {Fibonacci sequence}
+We also assume some familiarity with the [factorial function](http://en.wikipedia.org/wiki/Factorial) and we give only a brief explanation of the [Fibonacci sequence](http://en.wikipedia.org/wiki/Fibonacci_number).
+
+#### Lambda calculus ####
+
+{lambda calculus}
+The notions of first-class and higher-order functions are formalized by the [lambda calculus](http://en.wikipedia.org/wiki/Lambda_calculus).
+
+#### Parametric polymorphism ####
+
+{parametric polymorphism}
+For more on parametric polymorphism, see [the Wikipedia article.](http://en.wikipedia.org/wiki/Type_variable)
+
+#### Parametricity ####
+
+{parametricity} {Wadler, Philip}
+When we can "follow the type" of a function to derive the only possible implementation, we say that the definition is _given by parametricity_. See [the Wikipedia article on parametricity](http://en.wikipedia.org/wiki/Parametricity), and Philip Wadler's paper [Theorems for free!](http://homepages.inf.ed.ac.uk/wadler/topics/parametricity.html)
+
+#### Curry ####
+
+{currying} {Curry, Haskell} {Curry-Howard isomorphism}
+The idea of [Currying](http://en.wikipedia.org/wiki/Currying) is named after the mathematician [Haskell Curry.](http://en.wikipedia.org/wiki/Haskell_Curry) He also discovered one of the most important results in computer science, the [Curry-Howard isomorphism](http://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence) which says that _a program is a logical proof, and the hypothesis that it proves is its type_.
+
+#### Function composition ####
+
+{composition of functions}
+Function composition in functional programming is closely related to [function composition in mathematics.](http://en.wikipedia.org/wiki/Function_composition)
+
