@@ -37,8 +37,6 @@ The [Difference List](http://www.haskell.org/haskellwiki/Difference_list) can pr
 
 Reasoning about complexity of algorithms works a bit differently in a persistent (immutable) setting. We often make use of the fact that the cost of an expensive operation can be amortized over a vastly larger number of very inexpensive operations. An example of this kind of amortization is the cost of the concatenation operation on difference lists (see above). Operating on an actual list takes O(n) time, but we can spread this cost over a number of operations that we compose using the DList. This is an example of [cost amortization](http://en.wikipedia.org/wiki/Amortized_analysis).
 
-An example of a complex persistent structure that gains excellent asymptotic performance via amortization is the [finger tree](http://en.wikipedia.org/wiki/Finger_tree). Finger trees are highly versatile, and can be used to implement other data structures, such as indexed sequences and priority queues.
-
 #### Purely Functional Data Structures ####
 
 Chris Okasaki's book [_Purely Functional Data Structures_](http://books.google.com/books/about/Purely_Functional_Data_Structures.html?id=SxPzSTcTalAC) (Cambridge University Press, 1999; ISBN: 0521663504) gives a thorough treatment of amortization. It is also the canonical text on efficient data structures, both classic and new, from the perspective of functional programming. We highly recommend picking up this book if you're interested in data structures. The dissertation that the book is based on [is also available from Carnegie Mellon University's website](http://www.cs.cmu.edu/~rwh/theses/okasaki.pdf).
