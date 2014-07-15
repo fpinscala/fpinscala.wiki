@@ -23,17 +23,14 @@ The Wikipedia article on [algebraic data types](http://en.wikipedia.org/wiki/Alg
 
 #### Linked lists ####
 
-{list, singly-linked} {cons list}
 The [singly-linked list](http://en.wikipedia.org/wiki/Linked_list) (also called a _cons list_) we cover in this chapter is one of the simplest purely functional data structures. It has good performance for linear traversal, but it's not very good for random access or list concatenation.
 
 #### Random access vectors and finger trees ####
 
-{vector} {finger tree}
 A better structure for random access is [Vector](http://www.scala-lang.org/api/current/index.html#scala.collection.immutable.Vector) in the standard library. It provides constant time (or nearly enough to constant time) access to arbitrary elements in the structure. Vectors can be seen as a specialization of the idea of a [Finger Tree](http://en.wikipedia.org/wiki/Finger_tree).
 
 #### Difference lists ####
 
-{difference list} {amortization}
 The [Difference List](http://www.haskell.org/haskellwiki/Difference_list) can provide efficient (constant time) concatenation of lists. The idea is that instead of having a list, we simply compose functions that operate on lists. We can compose functions in constant time, and pass an actual list to the composite function as late as possible.
 
 #### Cost amortization ####
@@ -44,12 +41,10 @@ An example of a complex persistent structure that gains excellent asymptotic per
 
 #### Purely Functional Data Structures ####
 
-{Okasaki, Chris}
 Chris Okasaki's book [_Purely Functional Data Structures_](http://books.google.com/books/about/Purely_Functional_Data_Structures.html?id=SxPzSTcTalAC) (Cambridge University Press, 1999; ISBN: 0521663504) gives a thorough treatment of amortization. It is also the canonical text on efficient data structures, both classic and new, from the perspective of functional programming. We highly recommend picking up this book if you're interested in data structures. The dissertation that the book is based on [is also available from Carnegie Mellon University's website](http://www.cs.cmu.edu/~rwh/theses/okasaki.pdf).
 
 #### Rose trees ####
 
-{rose tree}
 The tree structure that we introduce at the end of the chapter is called a [Rose Tree](http://en.wikipedia.org/wiki/Rose_tree). It is a nonempty multi-way tree that contains data at the nodes rather than at the leaves.
 
 #### The algebra of data types ####
