@@ -9,6 +9,7 @@ Use this top section for any meta-discussion related to management of this wiki.
 __Contents__
 * [FAQ](#s2): Questions related to the chapter content, but not associated with any particular exercise
 * [Links](#s3): Links to further reading, related to the content in this chapter
+* [Notes](#s4): Links to further reading, related to the content in this chapter
 
 ### <a id="s2"/> FAQ
 
