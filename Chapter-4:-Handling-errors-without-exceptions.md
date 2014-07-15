@@ -18,11 +18,27 @@ __Contents__
 
 ### <a id="s3"/> Notes
 
-Todo: mention partiality, dependent types, and total functional programming.
-Better explanation of `[B >: A]` variance annotations, positive and negative position.
-More on for comprehension desugaring, full explanation
+#### Partial and total functions ####
 
-Old sidebar on variance:
+A [partial function](http://en.wikipedia.org/wiki/Partial_function), as opposed to a _total function_, is a function that is not defined for some of its inputs. That is, it's not true for partial functions that every value of the input type maps to  a value of the output type. There are different approaches to representing this kind of function, but in functional programming we commit to using only total functions. The approach we take in this chapter is to augment the return type of partial functions to make it "the same size" as the input type.
+
+For example, the `Option[T]` type simply adds one data constructor, `None`, to the underlying type `T`. That way we can have a total function of type `X => Option[T]` represent a partial function from `X` to `T`. Wherever the function is not defined for a given `X`, we simply map that value to `None` in the result type.
+
+#### Turing completeness and the halting problem ####
+
+Another possibility in languages that are [Turing complete](http://en.wikipedia.org/wiki/Turing-complete), which includes Scala, is that a function may "hang" or "run forever" in an infinite loop. Functions that do this are also considered to be partial. However, in a language like Scala we cannot prevent this kind of partiality nor can we recover from it in the general case. It is equivalent to the [halting problem](http://en.wikipedia.org/wiki/Halting_problem).
+
+#### Bottoms ####
+
+A program that hangs (by running in an infinite loop) or crashes (by throwing an exception) is said to "evaluate to bottom". The term "bottom" (sometimes "falsum") comes from logic, where it is used to denote a contradiction. The [Curry-Howard isomorphism](http://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence) says that types are propositions, and a program of a given type is a proof of that proposition. Since a non-terminating program can have _any type_, we can say that it's a proof of _every proposition_. This is exactly like the situation with contradictions in logic--if you assume a contradiction, you can prove any proposition.
+
+#### Total languages ####
+
+Some programming languages are [total languages](http://en.wikipedia.org/wiki/Total_functional_programming), and do not provide facilities for unbounded recursion like Scala does. A program in such a language _provably terminates_, and there are no bottoms. The price of this is that such languages are not Turing complete, since there exist in theory some programs that they cannot express, although the capabilities of total languages like [Agda](http://en.wikipedia.org/wiki/Agda_(programming_language)), [Coq](http://coq.inria.fr/), and [Idris](http://www.idris-lang.org/) are suggesting to us that Turing completeness may not be valuable in practice.
+
+#### Covariance and contravariance ####
+
+In this chapter we briefly touch on the subject of _variance_ in Scala. This is a feature of the subtyping in Scala's type system. Throughout this book we tend to largely ignore this feature since we find that in practice it unnecessarily complicates Scala's type system. We find that it's not beneficial to functional programming and can in fact often be a barrier to good API design. Outside of the [language specification](http://www.scala-lang.org/docu/files/ScalaReference.pdf), there is not much freely available documentation of how variance works in Scala specifically, but for a general discussion see the [Wikipedia article on covariance and contravariance.](http://en.wikipedia.org/wiki/Covariance_and_contravariance_%28computer_science%29)
 
 Recall that the `+A` in `Option[+A]` declares that, for example, `Option[Dog]` is a subtype of `Option[Animal]` (and that `None`, having type `Option[Nothing]`, is a subtype of any `Option[A]`). But why are we forced to accept a _supertype_ of `A` (as indicated by the `[B >: A]`) in `getOrElse` and `orElse`? This is a subtle issue, and understanding it isn't essential for our purposes, though we provide a brief explanation here. Also see the chapter notes for further reading.
 
