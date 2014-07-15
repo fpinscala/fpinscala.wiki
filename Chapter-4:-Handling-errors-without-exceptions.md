@@ -42,7 +42,7 @@ In this chapter we briefly touch on the subject of _variance_ in Scala. This is 
 
 ##### Covariance in `Option` #####
 
-Recall that the `+A` in `Option[+A]` declares that, for example, `Option[Dog]` is a subtype of `Option[Animal]` (and that `None`, having type `Option[Nothing]`, is a subtype of any `Option[A]`). But why are we forced to accept a _supertype_ of `A` (as indicated by the `[B >: A]`) in `getOrElse` and `orElse`? This is a subtle issue, and understanding it isn't essential for our purposes, though we provide a brief explanation here.
+Recall that the `+A` in `Option[+A]` declares that, for example, `Option[Dog]` is a subtype of `Option[Animal]` (and that `None`, having type `Option[Nothing]`, is a subtype of any `Option[A]`). But why are we forced to accept a _supertype_ of `A` (as indicated by the `[B >: A]`) in `getOrElse` and `orElse`?
 
 Another way to state the `+A` annotation is that we're telling Scala that in _all contexts_ it's safe to convert this `A` to a supertype of `A`--`Dog` may be converted to `Animal`, for instance. Scala (correctly) won't let us provide this annotation unless all members of a type _agree_ it's safe to do this conversion. Let's see the contradiction if `orElse` had the following (simpler) signature:
 
