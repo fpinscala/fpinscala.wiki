@@ -12,8 +12,6 @@ __Contents__
 
 ### <a id="s2"/> FAQ
 
-### <a id="s3"/> Links
-
 ### <a id="s4"/> Notes
 
 See the Wikipedia articles on [functional programming](http://en.wikipedia.org/wiki/Functional_programming) and [referential transparency](http://en.wikipedia.org/wiki/Referential_transparency_%28computer_science%29).
