@@ -61,7 +61,7 @@ The more complicated signature fixes the contradiction by not mentioning `A` in 
 def orElse[B >: A](o: Option[B]): Option[B]
 ```
 
-#### Covariant and contravariant positions ####
+##### Covariant and contravariant positions #####
 
 A type is in _covariant position_ (positive) if it is in the result type of a function, or more generally is the type of a value that is _produced_.
 
