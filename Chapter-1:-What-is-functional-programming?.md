@@ -18,7 +18,7 @@ See the Wikipedia articles on [functional programming](http://en.wikipedia.org/w
 
 #### Why functional programming matters ####
 
-In this chapter we try to highlight some of the benefits of functional programming. A classic article that tries to give some justification for FP is John Hughes's [Why Functional Programming Matters](http://www.cs.kent.ac.uk/people/staff/dat/miranda/whyfp90.pdf).
+In this chapter we highlight some of the benefits of functional programming. A classic article that gives some justification for FP is John Hughes's [Why Functional Programming Matters](http://www.cs.kent.ac.uk/people/staff/dat/miranda/whyfp90.pdf).
 
 #### Referential transparency and side effects ####
 
