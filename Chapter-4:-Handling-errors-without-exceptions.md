@@ -40,7 +40,7 @@ Some programming languages are [total languages](http://en.wikipedia.org/wiki/To
 
 In this chapter we briefly touch on the subject of _variance_ in Scala. This is a feature of the subtyping in Scala's type system. Throughout this book we tend to largely ignore this feature since we find that in practice it unnecessarily complicates Scala's type system. We find that it's not beneficial to functional programming and can in fact often be a barrier to good API design. Outside of the [language specification](http://www.scala-lang.org/docu/files/ScalaReference.pdf), there is not much freely available documentation of how variance works in Scala specifically, but for a general discussion see the [Wikipedia article on covariance and contravariance.](http://en.wikipedia.org/wiki/Covariance_and_contravariance_%28computer_science%29)
 
-##### Covariance in `Option` #####
+##### Variance in `Option[+A]` #####
 
 Recall that the `+A` in `Option[+A]` declares that, for example, `Option[Dog]` is a subtype of `Option[Animal]` (and that `None`, having type `Option[Nothing]`, is a subtype of any `Option[A]`). But why are we forced to accept a _supertype_ of `A` (as indicated by the `[B >: A]`) in `getOrElse` and `orElse`?
 
@@ -60,6 +60,18 @@ The more complicated signature fixes the contradiction by not mentioning `A` in 
 ```
 def orElse[B >: A](o: Option[B]): Option[B]
 ```
+
+#### Covariant and contravariant positions ####
+
+A type is in _covariant position_ (positive) if it is in the result type of a function, or more generally is the type of a value that is _produced_.
+
+A type is in _contravariant position_ (negative) if it's in the argument type of a function, or more generally is the type of a value that is _consumed_.
+
+For example, in `def foo(a: A): B`, the type `A` is in contravariant position and `B` is in covariant position, all things being equal.
+
+We can extend this reasoning to higher-order functions. In `def foo(f: A => B): C`, the type `A => B` appears in negative (contravariant) position. This means the variance of the types `A` and `B` is flipped. The type `A` appears in a negative position of a type in negative position. So just like the negation of a negative is a positive, this means `A` is actually in covariant position. And since `B` is in the covariant position of a type in contravariant position, it's the negation of a positive, so `B` is in contravariant position overall.
+
+We can always count the position of a polymorphic type this way. Result types are positive, and argument types are negative. The arguments to arguments are positive, arguments to arguments to arguments are negative, and so on.
 
 ### <a id="s4"/> Links
 * [Total Functional Programming](http://www.jucs.org/jucs_10_7/total_functional_programming/jucs_10_07_0751_0768_turner.pdf)
