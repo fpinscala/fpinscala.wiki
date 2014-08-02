@@ -50,10 +50,10 @@ Ralf Hinze's paper ["Reasoning about Codata"](http://www.cs.ox.ac.uk/ralf.hinze/
 Non-strictness allows us to create cyclic streams such as:
 
 ``` scala
-lazy val cyclic: Stream[Int] = 0 #:: 1 #:: cyclic
+val cyclic: Stream[Int] = 0 #:: 1 #:: cyclic
 ```
 
-This may seem like it shouldn't work. The stream is referencing itself in its own tail! But the trick is that the value of `cyclic` is not generated until it's first referenced. And since it's generated using a non-strict `Stream` constructor, `#::`, its evaluation will stop without expanding the expression `1 #:: cyclic`. It's not until somebody takes the `tail` of the `tail` of `cyclic` that the recursive reference is expanded, and again it expands only one element at a time, allowing for an infinite, cyclic stream.
+This may seem like it shouldn't work. The stream is referencing itself in its own tail! But the trick is that the `#::` constructor is non-strict in its second argument. The evaluation of `cyclic` will stop without expanding the expression `1 #:: cyclic`. It's not until somebody takes the `tail` of the `tail` of `cyclic` that the recursive reference is expanded, and again it expands only one element at a time, allowing for an infinite, cyclic stream.
 
 This technique is sometimes called "Tying the Knot". For more information see the [Haskell.org article](http://www.haskell.org/haskellwiki/Tying_the_Knot).
 
