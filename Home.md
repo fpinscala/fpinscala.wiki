@@ -12,6 +12,9 @@ __Chapters:__
 * [Chapter 2: Getting started](https://github.com/pchiusano/fpinscala/wiki/Chapter-2:-Getting-started)
 * [Chapter 3: Functional data structures](https://github.com/pchiusano/fpinscala/wiki/Chapter-3:-Functional-data-structures)
 * [Chapter 4: Handling errors without exceptions](https://github.com/pchiusano/fpinscala/wiki/Chapter-4:-Handling-errors-without-exceptions)
+* [Chapter 5: Strictness and laziness](https://github.com/fpinscala/fpinscala/wiki/Chapter-5:-Strictness-and-laziness)
+* [Chapter 6: Purely functional state](https://github.com/fpinscala/fpinscala/wiki/Chapter-6:-Purely-functional-state)
+
 
 __Official chapter notes:__
 
