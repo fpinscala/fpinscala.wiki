@@ -20,8 +20,43 @@ __Contents__
 
 ### <a id="s3"/> Notes
 
-TODO: Mention tying the knot. Generally don't rely on sharing like this, since it's quite fragile.
-More on corecursion, guarded recursion, etc.
-Mention skip nodes, stream fusion
+#### Non-strictness vs laziness
+
+[The Haskell website](http://www.haskell.org/haskellwiki/Lazy_vs._non-strict) has a good explanation of the difference between _non-strictness_ and _laziness_.
+
+In short, "non-strict" just means "not strict". There are many possible [evaluation strategies](http://en.wikipedia.org/wiki/Evaluation_strategy) one could employ when evaluating a program, and [strict evaluation](http://en.wikipedia.org/wiki/Strict_evaluation) is one of them. [Non-strict evaluation](http://en.wikipedia.org/wiki/Non-strict_evaluation#Non-strict_evaluation) is a _class_ of evaluation strategies, and [lazy evaluation](http://en.wikipedia.org/wiki/Lazy_evaluation) is one non-strict strategy (also known as "call-by-need").
+
+In Scala, non-strict arguments are sometimes called "by name" arguments, in reference to the fact that the evaluation strategy Scala employs for those arguments is [call-by-name](http://en.wikipedia.org/wiki/Call_by_name#Call_by_name). We can turn an argument into call-by-need by caching it in a `lazy val` inside the function:
+
+``` scala
+def pairIf[A](b: Boolean, x: => A) = {
+  lazy val y = x
+  if (b) (y, y)
+}
+```
+
+This function will evaluate `x` only once, or never if the boolean `b` is `false`. If we said `(x, x)` instead of `(y, y)`, it would evaluate `x` twice.
+
+#### Corecursion and codata
+
+The [Wikipedia article on corecursion](http://en.wikipedia.org/wiki/Corecursion) is a good starting point for understanding the concept.
+
+The article on [Coinduction](http://en.wikipedia.org/wiki/Coinduction) has some further links. Dan Piponi's article ["Data and Codata"](http://blog.sigfpe.com/2007/07/data-and-codata.html) talks about corecursion as "guarded" recursion.
+
+Ralf Hinze's paper ["Reasoning about Codata"](http://www.cs.ox.ac.uk/ralf.hinze/publications/CEFP09.pdf) brings equational reasoning to corecursive programs by employing applicative functors. Hinze's paper will be more comprehensible to readers who have finished part 3 of our book.
+
+#### Tying the knot
+
+Non-strictness allows us to create cyclic streams such as:
+
+``` scala
+lazy val cyclic: Stream[Int] = 0 #:: 1 #:: cyclic
+```
+
+This may seem like it shouldn't work. The stream is referencing itself in its own tail! But the trick is that the value of `cyclic` is not generated until it's first referenced. And since it's generated using a non-strict `Stream` constructor, `#::`, its evaluation will stop without expanding the expression `1 #:: cyclic`. It's not until somebody takes the `tail` of the `tail` of `cyclic` that the recursive reference is expanded, and again it expands only one element at a time, allowing for an infinite, cyclic stream.
+
+This technique is sometimes called "Tying the Knot". For more information see the [Haskell.org article](http://www.haskell.org/haskellwiki/Tying_the_Knot).
+
+However, be careful of creating such structures using the Scala standard library's `Stream`. They can be quite fragile.
 
 ### <a id="s4"/> Links
