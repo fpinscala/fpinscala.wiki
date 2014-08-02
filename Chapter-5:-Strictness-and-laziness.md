@@ -55,6 +55,13 @@ val cyclic: Stream[Int] = 0 #:: 1 #:: cyclic
 
 This may seem like it shouldn't work. The stream is referencing itself in its own tail! But the trick is that the `#::` constructor is non-strict in its second argument. The evaluation of `cyclic` will stop without expanding the expression `1 #:: cyclic`. It's not until somebody takes the `tail` of the `tail` of `cyclic` that the recursive reference is expanded, and again it expands only one element at a time, allowing for an infinite, cyclic stream.
 
+Note that the `cyclic` stream is reusing its own structure. `cyclic.tail.tail` is not a new stream that looks like `cyclic`. It really is the same value as `cyclic`:
+
+```
+scala> cyclic.tail.tail eq cyclic
+res0: Boolean = true
+```
+
 This technique is sometimes called "Tying the Knot". For more information see the [Haskell.org article](http://www.haskell.org/haskellwiki/Tying_the_Knot).
 
 However, be careful of creating such structures using the Scala standard library's `Stream`. They can be quite fragile.
