@@ -6,7 +6,7 @@ Use this top section for any meta-discussion related to management of this wiki.
 
 Unprocessed questions - 
 
-***
+---
 
 __Contents__
 * [Exercises](#s1): Listing of exercises with exercise prompts, links to answers (including community provided alternate/corrected answers), and questions about exercises / answers / explanations

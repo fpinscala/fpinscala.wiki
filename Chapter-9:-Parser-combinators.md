@@ -6,7 +6,7 @@ Use this top section for any meta-discussion related to management of this wiki.
 
 Unprocessed questions - 
 
-***
+---
 
 __Contents__
 * [Exercises](#s1): Listing of exercises with exercise prompts, links to answers (including community provided alternate/corrected answers), and questions about exercises / answers / explanations
@@ -20,9 +20,17 @@ __Contents__
 
 ### <a id="s3"/> Notes
 
-TODO: Discussion of algebraic design, and different approaches to functional design. Discussion the CT view that an object is defined by its relationship to other objects, not its 'internal' structure. Mention denotational design, link to Conal's work, blog, and typeclass morphisms, also mention denotational semantics. Emphasize 'no right answer', and the lines between design styles often blur.
+#### Different approaches to functional design
 
-##### Design issues in parser combinator libraries
+There are many different approaches to functional design. The approach we take in this chapter we are calling "algebraic design" to emphasize the fact that we are mainly concerned with the abstract data types and laws of our API. The actual representation is a later concern, and we choose a representation that best facilitates our algebra.
+
+In [Category Theory], a mathematical object (or a _type_ in the more concretely programming-related case) is defined solely by its relationship to other objects, not its "internal" structure. It is often instructive to consider what an API would _mean_ in terms of an abstract framework like Category Theory. This can feed back into our design and give insight into possible simplifications, related designs, performance characteristics, etc.
+
+The work of [Conal Elliott](http://conal.net/) focuses on what he calls [denotational design](http://conal.net/papers/type-class-morphisms). This amounts to choosing or finding a [denotational semantics](http://en.wikipedia.org/wiki/Denotational_semantics) for a library, which can then inform the implementation.
+
+There is no "right" answer in approaches to the design of software, and the higher your perspective the more the lines between different approaches blur.
+
+#### Design issues in parser combinator libraries
 
 Parser combinator libraries are very common in the FP world, and there are a lot of different variations. A few of the key design issues:
 
@@ -57,12 +65,12 @@ def expr = leaf.sep("+")
 
 Where `sep` is a combinator that parses a list of elements, ignoring some delimiter ("separator") that comes between each element (it can be implemented in terms of `many`). This same basic approach can be used to handle operator precedence--for instance, if `leaf` were a parser that included binary expressions involving multiplication, this would make the precedence of multiplication higher than that of addition. Of course, it is possible to write combinators to abstract out patterns like this. It is also possible to write a monolithic combinator that uses a [more efficient (but specialized) algorithm](http://en.wikipedia.org/wiki/Shunting-yard_algorithm) to build operator parsers.
 
-##### Other interesting areas to explore related to parsing
+#### Other interesting areas to explore related to parsing
 
 * _Monoidal and incremental parsing_: This deals with the much harder problem of being able to incrementally reparse input in the presences of inserts and deletes, like what might be nice to support in a text-editor or IDE. See [Edward Kmett's articles on this](http://comonad.com/reader/2009/iteratees-parsec-and-monoid/) as a starting point.
 * _Purely applicative parsers_: If we stopped before adding `flatMap`, we would still have a useful library--context-sensitivity is not often required, and there are some interesting tricks that can be played here. See this [stack overflow answer](http://stackoverflow.com/questions/7861903/what-are-the-benefits-of-applicative-parsing-over-monadic-parsing) for a discussion and links to more reading.
 
-##### Single pass parsing
+#### Single pass parsing
 
 Lastly, we mentioned that the JSON parser we wrote in this chapter was rather dumb in that it only constructed a parse tree. This is unfortunate--we will typically then have to traverse this parse tree to extract some meaningful type from the parse tree after the fact. We could instead build up whatever type we wish _as we go_. The general idea is to parameterize our grammar on functions that describe what to do at each level of the parse tree:
   

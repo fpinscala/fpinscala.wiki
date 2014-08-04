@@ -6,19 +6,19 @@ Use this top section for any meta-discussion related to management of this wiki.
 
 Unprocessed questions - 
 
-***
+---
 
 __Contents__
 * [Exercises](#s1): Listing of exercises with exercise prompts, links to answers (including community provided alternate/corrected answers), and questions about exercises / answers / explanations
 * [FAQ](#s2): Questions related to the chapter content, but not associated with any particular exercise
-* [Notes](#s3): Official chapter notes
+* [Chapter notes](#s3): Official chapter notes
 * [Links](#s4): Additional links to further reading, related to the content in this chapter
 
 ### <a id="s1"/> Exercises
 
 ### <a id="s2"/> FAQ
 
-### <a id="s3"/> Notes
+### <a id="s3"/> Chapter notes
 
 FP has a long history of using combinator libraries for expressing parallelism, and there are a lot of variations of the general idea. The main design choices in this sort of library are around how explicit to make the _forking_ and _joining_ of parallel computations. That is, should the API force the programmer to be fully explicit about when parallel tasks are being forked off into a separate logical thread, or should this be done automatically? And similarly, when waiting for the results of multiple logical threads (say, for the implementation of `map2`), should the order of these joins be something the programmer explicitly specifies or chosen by the framework? 
 
