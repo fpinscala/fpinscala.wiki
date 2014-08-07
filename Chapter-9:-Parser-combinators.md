@@ -22,13 +22,11 @@ __Contents__
 
 #### Different approaches to functional design
 
-There are many different approaches to functional design. The approach we take in this chapter we are calling "algebraic design" to emphasize the fact that we are mainly concerned with the abstract data types and laws of our API. The actual representation is a later concern, and we choose a representation that best facilitates our algebra.
+There are many different approaches to functional design. The approach we take in this chapter we are calling "algebraic design" to emphasize the fact that we are mainly concerned with the abstract data types and laws of our API. The actual representation is a later concern, and we choose a representation that best facilitates our algebra. This perspective is common to [Category Theory](http://en.wikipedia.org/wiki/Category_theory), where mathematical objects (or a _type_ in the more concretely programming-related case) are defined solely by their relationship to other objects, not their "internal" structure.
 
-In [Category Theory](http://en.wikipedia.org/wiki/Category_theory), a mathematical object (or a _type_ in the more concretely programming-related case) is defined solely by its relationship to other objects, not its "internal" structure. It is often instructive to consider what an API would _mean_ in terms of an abstract framework like Category Theory. This can feed back into our design and give insight into possible simplifications, related designs, performance characteristics, etc.
+[Conal Elliott](http://conal.net/) advocates for an approach he calls [denotational design](http://conal.net/papers/type-class-morphisms), also see [this nice exposition by Luke Palmer](http://lukepalmer.wordpress.com/2008/07/18/semantic-design/). In this style of design, the choice of a _precise meaning_ or _denotation_ (see [denotational semantics](http://en.wikipedia.org/wiki/Denotational_semantics)) for the data types in our library guides the design process. This denotation is not (necessarily) similar to the actual concrete representation we ultimately select when implementing our library--that happens later. The denotation is instead a hopefully simple, precise mathematical object that lets us understand what the data types of our library and their various operations _mean_ (in terms of how they transform these denotations). In this style of design, we begin with some initial idea of a denotation for our data type, and refine this denotation in response to the operations we wish to support.
 
-The work of [Conal Elliott](http://conal.net/) focuses on what he calls [denotational design](http://conal.net/papers/type-class-morphisms). This amounts to choosing or finding a [denotational semantics](http://en.wikipedia.org/wiki/Denotational_semantics) for a library, which can then inform the implementation.
-
-There is no "right" answer in approaches to the design of software, and the higher your perspective the more the lines between different approaches blur.
+There is no "right" answer in approaches to the design of software, and the higher your perspective, the more the lines between different approaches blur.
 
 #### Design issues in parser combinator libraries
 
