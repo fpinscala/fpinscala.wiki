@@ -24,7 +24,7 @@ __Contents__
 
 There are many different approaches to functional design. The approach we take in this chapter we are calling "algebraic design" to emphasize the fact that we are mainly concerned with the abstract data types and laws of our API. The actual representation is a later concern, and we choose a representation that best facilitates our algebra.
 
-In [Category Theory], a mathematical object (or a _type_ in the more concretely programming-related case) is defined solely by its relationship to other objects, not its "internal" structure. It is often instructive to consider what an API would _mean_ in terms of an abstract framework like Category Theory. This can feed back into our design and give insight into possible simplifications, related designs, performance characteristics, etc.
+In [Category Theory](http://en.wikipedia.org/wiki/Category_theory), a mathematical object (or a _type_ in the more concretely programming-related case) is defined solely by its relationship to other objects, not its "internal" structure. It is often instructive to consider what an API would _mean_ in terms of an abstract framework like Category Theory. This can feed back into our design and give insight into possible simplifications, related designs, performance characteristics, etc.
 
 The work of [Conal Elliott](http://conal.net/) focuses on what he calls [denotational design](http://conal.net/papers/type-class-morphisms). This amounts to choosing or finding a [denotational semantics](http://en.wikipedia.org/wiki/Denotational_semantics) for a library, which can then inform the implementation.
 
