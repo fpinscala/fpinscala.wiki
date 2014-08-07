@@ -10,15 +10,15 @@ Unprocessed questions -
 
 __Contents__
 * [Exercises](#s1): Listing of exercises with exercise prompts, links to answers (including community provided alternate/corrected answers), and questions about exercises / answers / explanations
-* [FAQ](#s2): Questions related to the chapter content, but not associated with any particular exercise
-* [Notes](#s3): Official chapter notes
-* [Links](#s4): Additional links to further reading, related to the content in this chapter
+* [FAQ](#-faq): Questions related to the chapter content, but not associated with any particular exercise
+* [Notes](#-notes): Official chapter notes
+* [Links](#-links): Additional links to further reading, related to the content in this chapter
 
 ### <a id="s1"/> Exercises
 
 ### <a id="s2"/> FAQ
 
-### <a id="s3"/> Notes
+### Notes
 
 #### Different approaches to functional design
 
