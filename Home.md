@@ -16,6 +16,6 @@ __Chapters:__
 * [Chapter 6: Purely functional state](https://github.com/fpinscala/fpinscala/wiki/Chapter-6:-Purely-functional-state)
 
 
-__Official chapter notes:__
+__About the official chapter notes:__
 
 These notes provide historical context, links to further reading, and additional discussion or connections to help tie the material we've covered in this book to the larger practice and research of the FP community. If you're interested, we encourage you to do some Wikipedia surfing and further exploration using some of the content covered here as a branching-off point.
