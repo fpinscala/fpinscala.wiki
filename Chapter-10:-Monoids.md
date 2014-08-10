@@ -100,5 +100,11 @@ The value of `z` will be `Map(1 -> Map("Foo" -> (3, Conjunction(false))))`. Here
 
 The syntax `x |+| y` works for any monoid. It works because there is an implicit class on the `Scalaz._` import. Be warned though, the `Scalaz._` import brings a lot of implicits into scope. You can import just the monoid syntax with `import scalaz.syntax.monoid._`.
 
+#### Monoid coproducts
+
+If `A` and `B` are monoids, then `(A,B)` is a monoid, called their _product_. But what about _coproducts_? Is there a composite monoid where we can have _either_ an `A` or a `B`? Yes there is. See [Rúnar's blog post on monoid coproducts](http://blog.higher-order.com/blog/2014/03/19/monoid-morphisms-products-coproducts/) for the details.
+
 ### <a id="s4"/> Links
+
+[On Monoids, by Rúnar](http://apocalisp.wordpress.com/2010/06/14/on-monoids/) -- Provides some deeper insight on the relationship between monoids and lists, and looks at them from a category theory perspective.
 
