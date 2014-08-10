@@ -42,7 +42,7 @@ In Scala, it's possible to have multiple `Monoid` instances associated with a ty
 
 This can lead to certain problems since we cannot count on a `Monoid` instance being _canonical_ in any way. To illustrate this problem, consider a "suspended" computation like the following:
 
-```
+``` scala
 case class Suspended(acc: Int, m: Monoid[Int], remaining: List[Int])
 ```
 
@@ -57,6 +57,19 @@ In Haskell, there is only one abstract monoidal operation. It's polymorphic, and
 `mappend :: Monoid m => m -> m -> m`
 
 This reads: "for any type `m`, if m is a Monoid, `mappend` takes an `m` and another `m` and returns an `m`."
+
+How do we then represent types that are monoids in more than one way, for example `Int` with addition as one monoid and multiplication as another? The answer is that we make each monoid a [newtype](http://www.haskell.org/haskellwiki/Newtype):
+
+``` haskell
+newtype Product = Product { getProduct :: Int }
+newtype Sum = Sum { getSum :: Int }
+```
+
+A newtype in Haskell is a lot like a case class in Scala, except that newtypes can only have exactly one field, and they have _no runtime representation_ other than the underlying type of that field. It's a purely type-level construct, a kind of tagged type.
+
+Using this mechanism, a product and a sum are actually different types, even though the underlying value is an `Int` in both cases. This way every type has its own canonical monoid, and values accumulated in one monoid can never be confused with values accumulated in another. But we can always convert between them if we need to.
+
+[The Scalaz library](https://github.com/scalaz/scalaz) takes the same approach, where there is only one canonical monoid per type. However, since Scala doesn't have type constraints, the canonicity of monoids is more of a convention than something enforced by the type system. And since Scala doesn't have newtypes, we use [phantom types](http://www.haskell.org/haskellwiki/Phantom_type) to add tags to the underlying types. Tim Perrett wrote a [blog post](http://timperrett.com/2012/06/15/unboxed-new-types-within-scalaz7/) detailing how this works in Scalaz.
 
 ### <a id="s4"/> Links
 
