@@ -1,4 +1,4 @@
-## The community FP in Scala guide ##
+## The FP in Scala community guide and chapter notes ##
 
 This guide is a community-built and maintained resource for readers of the book and a place to collect curated questions about each chapter's content, exercises, and answers, as well as any other notes or links to relevant stuff. Also totally appropriate are links to gists or code with alternate (or corrected!) answers for the exercises. We're hoping this can turn into a nice centralized resource where we can consolidate answers to frequently asked questions scattered across various forums, like the Manning forum and scala-functional.
 
