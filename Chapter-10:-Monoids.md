@@ -52,13 +52,14 @@ Now, if we have _two_ values of type `Suspended`, how would we add them together
 
 [Monoids in Haskell](http://www.haskell.org/haskellwiki/Monoid) work a bit differently. There can only ever be one `Monoid` instance for a given type in Haskell. This is because `Monoid` is a [type class](https://www.fpcomplete.com/school/starting-with-haskell/introduction-to-haskell/5-type-classes). Instances of Haskell _type classes_ are not first-class values like they are in Scala. They are implicitly passed and never explicitly referenced. They do not have types per se, but [appear as constraints on types](http://www.haskell.org/tutorial/classes.html).
 
-In Haskell, there is only one abstract monoidal operation. It's polymorphic, and its signarture is:
+In Haskell, there is only one abstract monoidal operation and one zero. They are both polymorphic, and their signatures are:
 
 ``` haskell
-mappend :: Monoid m => m -> m -> m`
+mappend :: Monoid m => m -> m -> m
+mempty :: Monoid m => m
 ```
 
-This reads: "for any type `m`, if m is a Monoid, `mappend` takes an `m` and another `m` and returns an `m`."
+This reads: "for any type `m`, if `m` is a monoid, `mappend` takes an `m` and another `m` and returns an `m`", and "`mempty` is a value of any type `m`, given that `m` is a monoid."
 
 How do we then represent types that are monoids in more than one way, for example `Int` with addition as one monoid and multiplication as another? The answer is that we make each monoid a [newtype](http://www.haskell.org/haskellwiki/Newtype):
 
@@ -80,7 +81,24 @@ type @@[A,B] = A with Tagged[B]
 
 Now the type `Int @@ Product`, for example, is just the type `Int`, but "tagged" with `Product` to make it explicit that `Monoid[Int @@ Product]` is distinct from `Monoid[Int @@ Sum]`. The types `Product` and `Sum` themselves are just empty traits with no members whatsoever.
 
-Tim Perrett wrote a [blog post](http://timperrett.com/2012/06/15/unboxed-new-types-within-scalaz7/) detailing how this works in Scalaz.
+Tim Perrett wrote a [blog post](http://timperrett.com/2012/06/15/unboxed-new-types-within-scalaz7/) detailing how tagged types work in Scalaz.
+
+The great benefit of canonicity is that Scalaz can build a monoid instance for you just from the type. For example, if you have a `Map[Int, Map[String, (Int, Boolean)]]`, Scalaz can figure out a canonical composite monoid for this type:
+
+``` scala
+import scalaz._
+import Scalaz._
+import Tags._
+
+val x = Map(1 -> Map("Foo" -> (1, Conjunction(false))))
+val y = Map(1 -> Map("Foo" -> (2, Conjunction(true))))
+
+val z = x |+| y
+```
+
+The value of `z` will be `Map(1 -> Map("Foo" -> (3, Conjunction(false))))`. Here, `Conjunction` is a "newtype" for `Boolean` to indicate that we want the "conjunction" monoid (`Boolean` with `&&` as the op and `true` as the identity element). There's a corresponding `Disjunction` for `||` with `false`. At the present time, Scalaz's default monoid for `Int` is addition, which is why we get `3` in `z`.
+
+The syntax `x |+| y` works for any monoid. It works because there is an implicit class on the `Scalaz._` import. Be warned though, the `Scalaz._` import brings a lot of implicits into scope. You can import just the monoid syntax with `import scalaz.syntax.monoid._`.
 
 ### <a id="s4"/> Links
 
