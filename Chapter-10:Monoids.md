@@ -54,7 +54,9 @@ Now, if we have _two_ values of type `Suspended`, how would we add them together
 
 In Haskell, there is only one abstract monoidal operation. It's polymorphic, and its signarture is:
 
-`mappend :: Monoid m => m -> m -> m`
+``` haskell
+mappend :: Monoid m => m -> m -> m`
+```
 
 This reads: "for any type `m`, if m is a Monoid, `mappend` takes an `m` and another `m` and returns an `m`."
 
@@ -69,7 +71,16 @@ A newtype in Haskell is a lot like a case class in Scala, except that newtypes c
 
 Using this mechanism, a product and a sum are actually different types, even though the underlying value is an `Int` in both cases. This way every type has its own canonical monoid, and values accumulated in one monoid can never be confused with values accumulated in another. But we can always convert between them if we need to.
 
-[The Scalaz library](https://github.com/scalaz/scalaz) takes the same approach, where there is only one canonical monoid per type. However, since Scala doesn't have type constraints, the canonicity of monoids is more of a convention than something enforced by the type system. And since Scala doesn't have newtypes, we use [phantom types](http://www.haskell.org/haskellwiki/Phantom_type) to add tags to the underlying types. Tim Perrett wrote a [blog post](http://timperrett.com/2012/06/15/unboxed-new-types-within-scalaz7/) detailing how this works in Scalaz.
+[The Scalaz library](https://github.com/scalaz/scalaz) takes the same approach, where there is only one canonical monoid per type. However, since Scala doesn't have type constraints, the canonicity of monoids is more of a convention than something enforced by the type system. And since Scala doesn't have newtypes, we use [phantom types](http://www.haskell.org/haskellwiki/Phantom_type) to add tags to the underlying types. This is done with [`scalaz.Tag`](http://docs.typelevel.org/api/scalaz/stable/7.1.0-M3/doc/#scalaz.Tags$), which uses a couple of type aliases:
+
+``` scala
+type Tagged[A] = AnyRef { type T = A }
+type @@[A,B] = A with Tagged[B]
+```
+
+Now the type `Int @@ Product`, for example, is just the type `Int`, but "tagged" with `Product` to make it explicit that `Monoid[Int @@ Product]` is distinct from `Monoid[Int @@ Sum]`. The types `Product` and `Sum` themselves are just empty traits with no members whatsoever.
+
+Tim Perrett wrote a [blog post](http://timperrett.com/2012/06/15/unboxed-new-types-within-scalaz7/) detailing how this works in Scalaz.
 
 ### <a id="s4"/> Links
 
