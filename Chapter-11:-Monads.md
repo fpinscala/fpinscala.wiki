@@ -199,17 +199,17 @@ In general, the EM category for a monad can be found by the following method (so
 We can see how a `Monoid[A]` is precisely a `List`-algebra by this definition:
 
 ``` scala
-def fold[A](M: Monoid[A]): List[A] => A =
+def fold[A](implicit M: Monoid[A]): List[A] => A = {
   _.foldRight(M.zero)(M.op)
 ```
 
-It _is_ a `List`-algebra because `fold(M)(List(x)) == x` (that is, putting something in a list and then folding that list is a no-op). And `fold(M)(x.flatten) == fold(M)(map(x)(fold(M)))` (that is, concatenating a bunch of lists and folding the concatenated list is the same as folding a bunch of lists and then folding the list of the results of those folds).
+It _is_ a `List`-algebra because `fold(List(x)) == x` (that is, putting something in a list and then folding that list is a no-op). And `fold(x.flatten) == fold(x.map(fold.apply))` (that is, concatenating a bunch of lists and folding the concatenated list is the same as folding a bunch of lists and then folding the list of the results of those folds).
 
 This is a sense in which "`List` is the monad for monoids."
 
 We can find the EM category for `Option` (thanks, Edward Kmett) easily. Every `Option`-algebra of type `Option[A] => A` is some value `a` of type `A` and is implemented by `_.getOrElse(a)`. So the EM category for `Option` has objects that are ordinary `Scala` _values_ and an arrow from a value `a:A` to a value `b:B` is a Scala function `f: A => B` that satisfies `o.map(f).getOrElse(b) == f(o.getOrElse(a))` for all `o: Option[A]`. That is, any function that returns `b` when given `a`. Hence `Option` is the monad for ordinary Scala values.
 
-The EM category for the `Reader[R,_]` monad is the category with values `r` of type `R` as its objects (implemented as `_.run(r)`).
+The EM category for the `Reader[R,_]` monad is the category with values `r` of type `R` as its objects (implemented as `_.run(r)`). 
 
 The monad whose EM category is the ordinary category of Scala types with function composition is `Id` (the identity monad).
 
