@@ -207,7 +207,7 @@ It _is_ a `List`-algebra because `fold(M)(List(x)) == x` (that is, putting somet
 
 We can find the EM category for `Option` (thanks, Edward Kmett) easily. Every `Option`-algebra of type `Option[A] => A` is some value `a` of type `A` and is implemented by `_.getOrElse(a)`. So the EM category for `Option` has objects that are ordinary `Scala` _values_ and an arrow from a value `a:A` to a value `b:B` is a Scala function `f: A => B` that satisfies `o.map(f).getOrElse(b) == f(o.getOrElse(a))` for all `o: Option[A]`. That is, any function that returns `b` when given `a`.
 
-The EM category for the `Reader[R,_]` monad is the category with the type `R` as its only object and functions of type `R => R` as the arrows.
+The EM category for the `Reader[R,_]` monad is the category with the type `R` as its only object and functions of type `R => R` as the arrows. In other words it is the `Monoid[R => R]` with function composition as the `op` and the `identity` function as the `zero`.
 
 The monad whose EM category is the ordinary category of Scala types with function composition is `Id` (the identity monad).
 
