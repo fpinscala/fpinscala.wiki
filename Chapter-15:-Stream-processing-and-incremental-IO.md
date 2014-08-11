@@ -16,7 +16,7 @@ Streaming processing and incremental I/O might not seem to have much to do with 
 
 The FRP research developed somewhat in parallel to the various approaches to streaming I/O mentioned above. According to Elliott, what uniquely identifies FRP is the emphasis on _continuous time_, and on providing a simple, precise _denotation_ for the data types and various combinators. An FRP library is based around two types of signals:
 
-* `Event[A]`: a discrete, time-varying sequence of `A` values, having a denotation `List (Time, A)`.
+* `Event[A]`: a discrete, time-varying sequence of `A` values, having a denotation of `List (Time, A)`.
 * `Behavior[A]`: a continuous, time-varying sequence of `A` values, having a denotation `Time => A`.
 
 These types (and their denotations) are deliberately abstract, which means that implementations are free to expose different sets of primitive combinators, and implementations are free to use very different implementation strategies, depending on what primitives are exposed to users. See [the chapter notes for chapter 9](Chapter-9:-Parser-combinators) for more about this style of design. For instance, the algebra might include the following functions:
