@@ -2,7 +2,7 @@
 
 The `ST` data type covered in this chapter was first introduced in [Lazy Functional State Threads](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.50.3299). The general idea, of using universal quantification to uniquely tag variables and enforce scoping, is also useful in other situations. For instance, we can use the same idea to enforce a 'safe' API for accessing file handles, preventing a file handle from being referenced after it passes out of scope. Here is a sketch of an API:
 
-~~~ Scala
+``` scala
 trait Handle[R]
 
 trait SafeIO[S,+A] {
@@ -25,7 +25,7 @@ object SafeIO {
 
 /** A 'runnable' `SafeIO` must be universally quantified in `S`. */
 trait RunIO[A] { def run[S]: SafeIO[S,A] }
-~~~
+```
 
 By tagging `Handle` values with the scope in which they originate, we prevent running a `SafeIO` whose value incorporates a `Handle`, and we are also prevented from mixing `Handle` values originating in different scopes. Thus, any `Handle` values allocated during `run` may be safely closed when the `IO` action returned from `run` completes.  
 
