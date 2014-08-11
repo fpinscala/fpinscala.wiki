@@ -8,7 +8,7 @@ __Contents__
 
 #### Pseudorandom number generation
 
-The [Wikipedia article on pseudorandom number generators](http://en.wikipedia.org/wiki/Pseudorandom_number_generator) is a good place to start for more information about such generators. It also makes the distinction between _random_ and _pseudo_random generation.
+The [Wikipedia article on pseudorandom number generators](http://en.wikipedia.org/wiki/Pseudorandom_number_generator) is a good place to start for more information about such generators. It also makes the distinction between _random_ and _pseudo_-random generation.
 
 There's also a good page on [Linear congruential generators](http://en.wikipedia.org/wiki/Linear_congruential_generator), including advantages and disadvantages and links to several implementations in various languages.
 
