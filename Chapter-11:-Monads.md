@@ -217,9 +217,9 @@ It _is_ a `List`-algebra because `fold(List(x)) == x` (that is, putting somethin
 
 This is a sense in which "`List` is the monad for monoids."
 
-We can find the EM category for `Option` (thanks, Edward Kmett) easily. Every `Option`-algebra of type `Option[A] => A` is some value `a` of type `A` and is implemented by `_.getOrElse(a)`. So the EM category for `Option` has objects that are ordinary `Scala` _values_ and an arrow from a value `a:A` to a value `b:B` is a Scala function `f: A => B` that satisfies `o.map(f).getOrElse(b) == f(o.getOrElse(a))` for all `o: Option[A]`. That is, any function that returns `b` when given `a`.
+We can find the EM category for `Option` (thanks, Edward Kmett) easily. Every `Option`-algebra of type `Option[A] => A` is given by some value `a` of type `A` and is implemented by `_.getOrElse(a)`. So the EM category for `Option` has objects that are ordinary `Scala` _values_ and an arrow from a value `a:A` to a value `b:B` is a Scala function `f: A => B` that satisfies `o.map(f).getOrElse(b) == f(o.getOrElse(a))` for all `o: Option[A]`. That is, any function that returns `b` when given `a`.
 
-The EM category for the `Reader[R,_]` monad is the category with objects that each consists of a value `r:R` paired up with a type `A`. The arrows are Scala functions that map that type `A` to another type `B` (and ignore the `r` value).
+The EM category for the `Reader[R,_]` monad is the category with objects that are each given by a value `r:R`, implemented by `_.run(r)`. The arrows are Scala functions that map the result type `A` to another type `B`.
 
 The monad whose EM category is just the category of Scala types is `Id` (the identity monad).
 
