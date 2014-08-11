@@ -1,8 +1,8 @@
 __Contents__
 
 * [Chapter notes](#s3): Official chapter notes
-* [FAQ](#s2): Frequently asked questions and unfrequently given answers related to the chapter content
 * [Links](#s4): Additional links to further reading related to the content in this chapter
+* [FAQ](#s2): Frequently asked questions and unfrequently given answers related to the chapter content
 
 ### <a id="s3"/> Chapter Notes
 
@@ -37,6 +37,7 @@ Contrast this with a [Moore machine](http://en.wikipedia.org/wiki/Moore_machine)
 ``` scala
 case class Moore[S, I, A](t: (S, I) => S, g: S => A)
 ```
+
 Together with an initial state `s` of type `S`. Here:
 
 * `S` is the set of states.
@@ -86,7 +87,7 @@ Importantly, lenses _compose_. That is, if you have a `Lens[A,B]`, and a `Lens[B
 
 Lenses are handy to use with the `State` data type. Given a `State[S,A]`. If we're interested in looking at or modifying a portion of the state, and the portion has type `T`, it can be useful to focus on a portion of the state that we're interested in using a `Lens[S,T]`. The getter and setter of a lens can be readily converted to a `State` action:
 
-```
+```scala
 def getS[S,A](l: Lens[S, A]): State[S,A] = State(s => (l.get(s), s))
 def setS[S,A](l: Lens[S, A], a: A): State[S,Unit] = State(s => (l.set(s, a), ()))
 ```

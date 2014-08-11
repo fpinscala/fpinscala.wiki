@@ -1,16 +1,6 @@
-### How to use this page
-
-Please help make this page into the very best resource for a reader of this chapter of the book! You can add questions about the chapter's content or about a particular exercise (which you _or_ someone else can answer), link to alternate answers or relevant blog posts, or just help clean up and curate the content on this page.
-
-Use this top section for any meta-discussion related to management of this wiki.
-
-***
-
 __Contents__
-* [FAQ](#s2): Questions related to the chapter content, but not associated with any particular exercise
 * [Notes](#s4): Chapter notes and links to further reading related to the content in this chapter
-
-### <a id="s2"/> FAQ
+* [FAQ](#s2): Questions related to the chapter content
 
 ### <a id="s4"/> Notes
 
@@ -27,3 +17,6 @@ We introduce functional programming as programming with _referentially transpare
 A subtlety in the definition of RT given in the chapter is the meaning of "without affecting the meaning". What is the _meaning_ of a program? To answer this, we need to consider the program _with regard to_ some evaluator, or in the context of some other program. That is, the meaning of a program depends very much on how we interpret or evaluate it, and whether some effect of evaluation is to be considered a _side_ effect depends on the observer. For example, the fact that memory allocations occur as a side effect of data construction is not something we usually care to track or are even able to observe on the JVM. So ultimately what we consider to break referential transparency depends very much on what we can or care to observe.
 
 See for example [What purity is and isn't](http://blog.higher-order.com/blog/2012/09/13/what-purity-is-and-isnt/) for a discussion of purity with regard to an evaluator, and [Is network I/O always worth tracking?](http://pchiusano.github.io/2014-05-21/what-effects-are-worth-tracking.html) for a more philosophical take on what constitutes a side effect.
+
+### <a id="s2"/> FAQ
+
