@@ -176,7 +176,7 @@ And the meaning of `unit` is to ignore the argument:
 def unit[R,A](a: A): Reader[R, A] = Reader(_ => a)
 ```
 
-The reader monad subsumes (and is simpler than) _dependency injection_. See Rúnar's talks on the reader monad:
+The reader monad subsumes (and is simpler than) [dependency injection](http://en.wikipedia.org/wiki/Dependency_injection). See Rúnar's talks on dependency injection with the reader monad:
 
 ["Dead-simple dependency inection", from the 2012 Northeast Scala Symposium in Boston](https://www.youtube.com/watch?v=ZasXwtTRkio)
 
@@ -192,4 +192,6 @@ See also Tony Morris's talk ["Dependency injection without the gymnastics"](http
 
 ### <a id="s4"/> Links
 
-* [The essence of functional programming](http://www.eliza.ch/doc/wadler92essence_of_FP.pdf)
+* [The essence of functional programming](http://www.eliza.ch/doc/wadler92essence_of_FP.pdf) by Philip Wadler.
+* [Notions of computation and monads](http://www.disi.unige.it/person/MoggiE/ftp/ic91.pdf) by Eugenio Moggi.
+
