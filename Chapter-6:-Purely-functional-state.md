@@ -6,6 +6,15 @@ __Contents__
 
 ### <a id="s3"/> Chapter Notes
 
+#### `State` in Scalaz
+
+The [Scalaz library](http://github.com/scalaz/scalaz) supplies a [`State` data type](http://docs.typelevel.org/api/scalaz/stable/7.1.0-M3/doc/#scalaz.package$$State$) that is a specialization of a more general type [`IndexedStateT`](http://docs.typelevel.org/api/scalaz/stable/7.1.0-M3/doc/#scalaz.IndexedStateT), where `State[S,A]` = `IndexedStateT[Id, S, S, A]` and `Id[A]` = `A`.
+
+You do not need to understand this more general type if you just want to use `State[S,A]`. But the general type has two additional features:
+
+  1. The start state and end state of a state transition can have different types. That is, it's not necessarily a transition `S => (S, A)`, but `S1 => (S2, A)`. The ordinary `State` type is where `S1` and `S2` are fixed to be the same type.
+  2. It is a [_monad transformer_](http://en.wikipedia.org/wiki/Monad_transformer) (see chapter 11). The type of a state transition is not `S => (S, A)`, but `S => F[(S, A)]` for some [monad](http://en.wikipedia.org/wiki/Monad_%28functional_programming%29) `F` (see chapter 11). The monad transformer allows us to bind across `F` and `State` in one operation. The ordinary `State` type is where this monad is fixed to be the identity monad `Id`.
+
 #### Pseudorandom number generation
 
 The [Wikipedia article on pseudorandom number generators](http://en.wikipedia.org/wiki/Pseudorandom_number_generator) is a good place to start for more information about such generators. It also makes the distinction between _random_ and _pseudo_-random generation.
