@@ -33,4 +33,8 @@ In many situations where we might use universal quantification like this to enfo
 
 #### Effect systems
 
-Universal quantification is a very simple technique for enforcing effect scoping, and the `ST` type is easy to incorporate as a regular library into many functional languages. There are more sophisticated techniques for tracking effects, called _effect systems_. See for example [Koka](http://www.rise4fun.com/koka/tutorial), [DDC](http://www.haskell.org/haskellwiki/DDC), and [Frank](http://cs.ioc.ee/efftt/mcbride-slides.pdf).
+Universal quantification is a very simple technique for enforcing effect scoping, and the `ST` type is easy to incorporate as a regular library into many functional languages. There are more sophisticated techniques for tracking effects, called _effect systems_. The general idea here is that we track the _effects_ of a value separate from its type. Effect systems often include natural subtyping of effects, so that, for instance, a pure computation (with no effects) can be passed as an argument without explicit wrapping to a function allowing for the effect of mutation to some variable or region of memory. See for example [Koka](http://www.rise4fun.com/koka/tutorial), [DDC](http://www.haskell.org/haskellwiki/DDC), and [Frank](http://cs.ioc.ee/efftt/mcbride-slides.pdf).
+
+### FAQ
+
+Feel free to use this section to add questions (and/or answers) related to the content in this chapter.
