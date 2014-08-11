@@ -67,7 +67,7 @@ set: (S, A) => S
 
 Imagine for example where `S` is `Person` and `A` is `Name`.
 
-```
+``` scala
 type Name = String
 
 case class Person(name: Name, age: Int)
