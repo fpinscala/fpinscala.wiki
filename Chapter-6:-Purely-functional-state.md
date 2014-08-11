@@ -14,7 +14,7 @@ There's also a good page on [Linear congruential generators](http://en.wikipedia
 
 #### Deterministic finite state automata
 
-The `State` data type can be seen as a model of [Mealy Machines](http://en.wikipedia.org/wiki/Mealy_machine) in the following way. Consider a function `f` of type like `A => State[S, B]`. It is a transition function in a Mealy machine where
+The `State` data type can be seen as a model of [Mealy Machines](http://en.wikipedia.org/wiki/Mealy_machine) in the following way. Consider a function `f` of a type like `A => State[S, B]`. It is a transition function in a Mealy machine where
 
 * The type `S` is the set of states
 * `State[S, B]`'s representation is a function of type `S => (B, S)`. Then the argument to that function is the initial state.
