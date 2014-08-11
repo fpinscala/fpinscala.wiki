@@ -20,7 +20,7 @@ __Chapters:__
 * [Chapter 12: Applicative and traversable functors](https://github.com/fpinscala/fpinscala/wiki/Chapter-12:-Applicative-and-traversable-functors)
 * [Chapter 13: External effects and I/O](https://github.com/fpinscala/fpinscala/wiki/Chapter-13:-External-effects-and-I-O)
 * [Chapter 14: Local effects and mutable state](https://github.com/fpinscala/fpinscala/wiki/Chapter-14:-Local-effects-and-mutable-state)
-* [Chapter 15: Stream processing and incremental I/O](https://github.com/fpinscala/fpinscala/wiki/Chapter-15:-Stream-processing-and-incremental-I-O)
+* [Chapter 15: Stream processing and incremental I/O](https://github.com/fpinscala/fpinscala/wiki/Chapter-15:-Stream-processing-and-incremental-IO)
 
 __About the chapter notes:__
 
