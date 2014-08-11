@@ -209,7 +209,7 @@ This is a sense in which "`List` is the monad for monoids."
 
 We can find the EM category for `Option` (thanks, Edward Kmett) easily. Every `Option`-algebra of type `Option[A] => A` is some value `a` of type `A` and is implemented by `_.getOrElse(a)`. So the EM category for `Option` has objects that are ordinary `Scala` _values_ and an arrow from a value `a:A` to a value `b:B` is a Scala function `f: A => B` that satisfies `o.map(f).getOrElse(b) == f(o.getOrElse(a))` for all `o: Option[A]`. That is, any function that returns `b` when given `a`. Hence `Option` is the monad for ordinary Scala values.
 
-The EM category for the `Reader[R,_]` monad is the category with values of type `R` as its objects and functions of type `R => R` as the arrows that map those objects to one another.
+The EM category for the `Reader[R,_]` monad is the category with values `r` of type `R` as its objects (implemented as `_.run(r)`).
 
 The monad whose EM category is the ordinary category of Scala types with function composition is `Id` (the identity monad).
 
