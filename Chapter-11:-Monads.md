@@ -127,7 +127,7 @@ Both monoids and monads form _categories_. In fact, we can see a category as a _
 
 A monad `F` can be described by what's called a [_Kleisli category_](http://en.wikipedia.org/wiki/Kleisli_category). The objects of this category are the ordinary Scala types, but the arrows are _Kleisli arrows_. That is, every arrow in this category is not of the general form `A => B`, but of the more specific form `A => F[B]`. The composition of these arrows is _Kleisli composition_ (given by the `compose` combinator in the chapter) and the identity for Kleisli composition is monadic `unit`. Every monad forms a Kleisli category in this way.
 
-##### Monads are monoids in a category of endofunctors
+##### A monad is a monoid in a category of endofunctors
 
 A monad is also a kind of monoid. If we think of a type like `(M, M) => M` as `M² => M` (taking 2 `M`s or the product of `M` with itself), and `M` as `1 => M` (where `1` is the `Unit` type), then we can think of a type like `F[F[A]] => F[A]` as `F²[A] => F[A]` or just `F² ~> F` (where `~>` denotes a [natural transformation](http://en.wikipedia.org/wiki/Natural_transformation)) and `A => F[A]` as `1[A] => F[A]` (where `1` is the identity functor) or just `1 ~> F`. It's now clear that these are the same kind of thing, except `Monoid[M]` is operating in a category where the objects are Scala types and the arrows are Scala functions, and `Monad[F]` is operating in a category where the objects are Scala functors and the arrows are natural transformations.
 
