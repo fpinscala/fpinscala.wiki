@@ -186,6 +186,29 @@ See also Tony Morris's talk ["Dependency injection without the gymnastics"](http
 
 #### Eilenberg-Moore categories
 
+Another categorical view of monads is through [Eilenberg-Moore categories](http://ncatlab.org/nlab/show/Eilenberg-Moore+category). The EM category of a monad is the category of its [algebras](https://www.fpcomplete.com/user/bartosz/understanding-algebras).
+
+For example, the algebras for the `List` monad are Scala `Monoid`s. The EM category of the `List` monad is the category with monoids as its objects and [monoid morphisms](http://en.wikipedia.org/wiki/Monoid#Monoid_homomorphisms) (see chapter 10) as its arrows. 
+
+In general, the EM category for a monad can be found by the following method (source: [Theory Lunch](http://theorylunch.wordpress.com/2013/06/06/an-initial-solution-to-the-monad-problem-and-then-some-more/#more-885)):
+
+  1. An _`F`-algebra_ for the monad `F` is a type `A` together with a function `a: F[A] => A` such that `a(unit(x)) == x` and `a(join(x)) == a(map(x)(a))`.
+  2. A morphism of `F`-algebras from an `F`-algebra `a: F[A] => A` to an `F`-algebra `b: F[B] => B` is a function `f: A => B` such that `b(map(x)(f)) == f(a(x))`.
+  3. The Eilenberg-Moore category for the monad `F` is the category with `F`-algebras as objects, and morphisms between `F`-algebras as arrows. The identity arrow is just the `identity` function, and composition of arrows is ordinary function composition.
+
+We can see how a `Monoid[A]` is precisely a `List`-algebra by this definition:
+
+``` scala
+def fold[A](M: Monoid[A]): List[A] => A =
+  xs.foldRight(m.zero)(m.op)
+```
+
+It _is_ a `List`-algebra because `fold(M)(List(x)) == x` (that is, putting something in a list and then folding that list is a no-op). And `fold(M)(x.flatten) == fold(M)(map(x)(fold(M)))` (that is, concatenating a bunch of lists and folding the concatenated list is the same as folding a bunch of lists and then folding the list of the results of those folds).
+
+We can find the EM category for `Option` (thanks, Edward Kmett) easily. Every `Option`-algebra of type `Option[A] => A` is some value `a` of type `A` and is implemented by `_.getOrElse(a)`. So the EM category for `Option` has objects that are ordinary `Scala` _values_ and an arrow from a value `a:A` to a value `b:B` is a Scala function `f: A => B` that satisfies `o.map(f).getOrElse(b) == f(o.getOrElse(a))` for all `o: Option[A]`. That is, any function that returns `b` when given `a`.
+
+The monad whose EM category is the ordinary category of Scala types with function composition is `Id` (the identity monad).
+
 #### Adjunctions
 
 #### Comonads
