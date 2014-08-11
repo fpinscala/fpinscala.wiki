@@ -14,7 +14,7 @@ In the Scala world, the [scalaz-stream library](https://github.com/scalaz/scalaz
 
 Streaming processing and incremental I/O might not seem to have much to do with UI programming, but the problems are related. [Functional Reactive Programming](http://en.wikipedia.org/wiki/Functional_reactive_programming) (FRP) was initially developed in a 1997 paper [Functional Reactive Animation](http://conal.net/papers/icfp97/) by [Conal Elliott](http://conal.net/) and Paul Hudak. They were interested in applying FP to the problem of creating animations, but the basic idea developed there--that of representing interactivity and animations via discrete _and continuous_ functions of time--has much wider applicability. FRP is often put forward as a solution to the problem of describing interactive UIs in a functional way.
 
-The FRP research developed somewhat in parallel to the various approaches to streaming I/O mentioned above. According to Elliott, what uniquely identifies FRP is the emphasis on _continuous time_, and on providing a simple, precise _denotation_ for the data types and various combinators. An FRP library is based around two types of signals:
+The FRP research developed somewhat in parallel to the various approaches to streaming I/O mentioned above. According to Elliott, [what uniquely identifies FRP is the use of _continuous time_](http://conal.net/blog/posts/why-program-with-continuous-time), and on providing a simple, precise _denotation_ for the data types and various combinators. An FRP library is based around two types of signals:
 
 * `Event[A]`: a discrete, time-varying sequence of `A` values, having a denotation of `List (Time, A)`.
 * `Behavior[A]`: a continuous, time-varying sequence of `A` values, having a denotation `Time => A`.
