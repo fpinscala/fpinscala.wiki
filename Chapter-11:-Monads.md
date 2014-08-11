@@ -199,7 +199,7 @@ In general, the EM category for a monad can be found by the following method (so
 We can see how a `Monoid[A]` is precisely a `List`-algebra by this definition:
 
 ``` scala
-def fold[A](implicit M: Monoid[A]): List[A] => A = {
+def fold[A](implicit M: Monoid[A]): List[A] => A =
   _.foldRight(M.zero)(M.op)
 ```
 
