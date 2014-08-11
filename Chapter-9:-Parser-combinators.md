@@ -1,22 +1,7 @@
-### How to use this page
-
-Please help make this page into the very best resource for a reader of this chapter of the book! You can add questions about the chapter's content or about a particular exercise (which you _or_ someone else can answer), link to alternate answers or relevant blog posts, or just help clean up and curate the content on this page. 
-
-Use this top section for any meta-discussion related to management of this wiki.
-
-Unprocessed questions - 
-
----
-
 __Contents__
-* [Exercises](#exercises): Listing of exercises with exercise prompts, links to answers (including community provided alternate/corrected answers), and questions about exercises / answers / explanations
-* [FAQ](#-faq): Questions related to the chapter content, but not associated with any particular exercise
 * [Notes](#notes): Official chapter notes
 * [Links](#links): Additional links to further reading, related to the content in this chapter
-
-### <a id="s1"/> Exercises
-
-### <a id="s2"/> FAQ
+* [FAQ](#-faq): Questions related to the chapter content
 
 ### Notes
 
@@ -48,7 +33,7 @@ _Handling of ambiguity and left-recursion_: The parsers developed in this chapte
 
 Related to this, the parser combinators developed here cannot directly handle _left-recursion_, for instance:
 
-```Scala
+``` scala
 def expr = (int or double) or (
            expr ** "+" ** expr ) or (
            "(" ** expr ** ")" )
@@ -56,7 +41,7 @@ def expr = (int or double) or (
 
 This will fail with a stack overflow error, since we will keep recursing into `expr`. The invariant that prevents this is that all branches of a parser must consume at least one character before recursing. In this example, we could do this by simply factoring the grammar a bit differently:  
 
-```Scala
+``` scala
 def leaf = int or double or ("(" ** expr ** ")")
 def expr = leaf.sep("+")
 ```
@@ -72,7 +57,7 @@ Where `sep` is a combinator that parses a list of elements, ignoring some delimi
 
 Lastly, we mentioned that the JSON parser we wrote in this chapter was rather dumb in that it only constructed a parse tree. This is unfortunate--we will typically then have to traverse this parse tree to extract some meaningful type from the parse tree after the fact. We could instead build up whatever type we wish _as we go_. The general idea is to parameterize our grammar on functions that describe what to do at each level of the parse tree:
   
-```Scala
+``` scala
 def array[A,B](value: Parser[A])(f: List[A] => B): Parser[B] = 
   "[" *> value.sep(",").map(f) <* "]"
   // `*>` ignores the left parse result, in this case the `"["`, 
@@ -82,3 +67,8 @@ def array[A,B](value: Parser[A])(f: List[A] => B): Parser[B] =
 This parses a JSON array, but rather than building a `JArray`, immediately converts the result to `B` using the given function, where `B` might be some more meaningful type. The same strategy can be applied for the rest of the grammar.
 
 ### <a id="s4"/> Links
+
+[Argonaut, a purely functional JSON library for Scala](http://argonaut.io/)
+
+### <a id="s2"/> FAQ
+

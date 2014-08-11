@@ -17,13 +17,13 @@ This style of library isn't particularly good at expressing _pipeline parallelis
 
 We noted in this chapter that one of our laws for `Par`, sometimes called _map fusion_, can be used as an optimization:
 
-```Scala
+``` scala
 map(map(y)(g))(f) == map(y)(f compose g)
 ```
 
 That is, rather than spawning a separate parallel computation to compute the second mapping, we can fold it into the first mapping. We mentioned that our representation of `Par` doesn't allow for this, as it's too 'opaque'. If we make `Par` a proper data type and give it constructors that we can pattern match on, then it's easy to implement map fusion:
 
-```Scala
+``` scala
 trait Par[+A] {
   def map[B](f: A => B): Par[B] = this match {
     case MapPar(p, g) => MapPar(p, g andThen f)

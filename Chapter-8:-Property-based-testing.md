@@ -11,7 +11,7 @@ The wikipedia page on [QuickCheck](http://en.wikipedia.org/wiki/QuickCheck) and 
 
 Although property-based testing works quite well for testing pure functions, it can also be used for testing imperative code. The general idea is to generate _lists of instructions_, which are then fed to an interpreter of these actions. We then check that the pre and post-conditions are as expected. Here's a simple example of testing the mutable stack implementation from Scala's standard library ([API docs](http://www.scala-lang.org/api/current/scala/collection/mutable/ArrayStack.html)):
 
-```Scala
+``` scala
 forAll(Gen.listOf(Gen.choose(1,10))) { l => 
   val buf = new collection.mutable.ArrayStack[Int]
   val beforeSize = buf.size 
