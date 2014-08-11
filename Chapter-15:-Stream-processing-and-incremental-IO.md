@@ -12,9 +12,31 @@ In the Scala world, the [scalaz-stream library](https://github.com/scalaz/scalaz
 
 #### Functional reactive programming ####
 
-Streaming processing and incremental I/O might not seem to have much to do with UI programming, but the problems are related.
+Streaming processing and incremental I/O might not seem to have much to do with UI programming, but the problems are related. [Functional Reactive Programming](http://en.wikipedia.org/wiki/Functional_reactive_programming) (FRP) was initially developed in a 1997 paper [Functional Reactive Animation](http://conal.net/papers/icfp97/) by [Conal Elliott](http://conal.net/) and Paul Hudak. They were interested in applying FP to the problem of creating animations, but the basic idea developed there--that of representing interactivity and animations via discrete _and continuous_ functions of time--has much wider applicability. FRP is often put forward as a solution to the problem of describing interactive UIs in a functional way.
 
-TODO
+The FRP research developed somewhat in parallel to the various approaches to streaming I/O mentioned above. According to Elliott, what uniquely identifies FRP is the emphasis on _continuous time_, and on providing a simple, precise _denotation_ for the data types and various combinators. An FRP library is based around two types of signals:
+
+* `Event[A]`: a discrete, time-varying sequence of `A` values, having a denotation `List (Time, A)`.
+* `Behavior[A]`: a continuous, time-varying sequence of `A` values, having a denotation `Time => A`.
+
+These types (and their denotations) are deliberately abstract, which means that implementations are free to expose different sets of primitive combinators, and implementations are free to use very different implementation strategies, depending on what primitives are exposed to users. See [the chapter notes for chapter 9](Chapter-9:-Parser-combinators) for more about this style of design. For instance, the algebra might include the following functions:
+
+* `def foldP[B,A](e: Event[A], z: B)(f: (B,A) => B): Event[B]` for left-folding the sequence of values represented by an `Event`.
+* `def sample[A,B](e: Event[A], b: Behavior[B]): Event[B]` for sampling from a continuous behavior whenever an `Event` emits a value
+
+Each of these operations can be given a clear interpretation in terms of the denotations of `Event` and `Behavior`, but implementations may use some more interesting representation of these types to facilitate more efficient interpretation.
+
+The FRP use of continuous time is important for much the same reasons that non-strictness is important. We saw in chapter 5 how non-strictness let us write more modular code, by decoupling the description of a computation (which may be infinite) from its evaluation. In the same way, continuous time lets us decouple the description of a time-varying program from any _sampling_ or _discretization_ that occurs at the end of the day when running our program.
+
+In some ways, the denotations for `Event` and `Behavior` are a little _too_ flexible--there is no enforcement of _causality_, for instance--a `Behavior[A] => Behavior[B]` could in priciple let the value of the output behavior at time _t_ depend on the value of the input behavior at time _t + k_, essentially "looking into the future" to determine the value at the present. Elliott [discusses some of these problems in this post](http://conal.net/blog/posts/garbage-collecting-the-semantics-of-frp). The flexibility of the semantic model also means it is not immediately clear what actual algebra should be exposed to the programmer--we clearly want something expressive, but also limited "in the right ways" such that it is possible to implement efficiently. This is a challenging design problem in and of itself.
+
+FRP is a deep area within functional programming. Here are just a few links to learn more:
+
+* [Push-pull FRP](http://conal.net/papers/push-pull-frp/) by Elliott provides a nice, modern introduction to the ideas of FRP and discusses issues in crafting an efficient implementation. We also like [Heinrich Apfelmus' blog](http://apfelmus.nfshost.com/blog.html), which has a number of posts talking about FRP and various implementation issues.
+* __Arrowized FRP (AFRP)__ arose in part because of the difficulties in formulating efficient implementations of the FRP model. In AFRP, behaviors and events are not first class, instead we have first-class signal transformers, generally based on some variation of the `Arrow` algebra. See [The Reactive Arcade](http://www.antonycourtney.com/pubs/hw03.pdf), which has an introduction to Yampa, an AFRP system, and also [Causal Commutative Arrows and their Optimization](http://cs-www.cs.yale.edu/c2/images/uploads/ICFP-CCA.pdf), which discusses ways of optimizing AFRP for efficient implementation.
+* With both arrowized and traditional FRP, there are questions about how to best handle various forms of context-sensitivity and dynamism. A simple example is a UI in which the user can add and remove new UI elements by interacting with existing UI elements on the page. In traditional FRP, modeling this sort of dynamism can make it easy to introduce _time leaks_, due to accidentally retaining the full history of an `Event`--Heinrich Apfelmus [discusses this issue here](http://apfelmus.nfshost.com/blog/2011/05/15-frp-dynamic-event-switching.html). And in AFRP, since the signals themselves are not first class, it isn't immediately obvious what the best way is to represent and interact with a dynamic, changing set of signals.
+
+Over time, the term "FRP" has been somewhat diluted, and the term is sometimes incorrectly used to refer to systems with discrete time, and even decidedly non-functional libraries making use of explicit callbacks and side effects!
 
 ### FAQ
 
