@@ -200,7 +200,7 @@ We can see how a `Monoid[A]` is precisely a `List`-algebra by this definition:
 
 ``` scala
 def fold[A](M: Monoid[A]): List[A] => A =
-  _.foldRight(m.zero)(m.op)
+  _.foldRight(M.zero)(M.op)
 ```
 
 It _is_ a `List`-algebra because `fold(M)(List(x)) == x` (that is, putting something in a list and then folding that list is a no-op). And `fold(M)(x.flatten) == fold(M)(map(x)(fold(M)))` (that is, concatenating a bunch of lists and folding the concatenated list is the same as folding a bunch of lists and then folding the list of the results of those folds).
