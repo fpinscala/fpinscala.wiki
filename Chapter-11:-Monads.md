@@ -102,18 +102,92 @@ The natural transformations that form a _monad_ for `F` are `unit` and `join`:
 ``` scala
 type Id[A] = A
 
-val unit[F](F: Monad[F]) = new Transform[Id, F] {
+def unit[F](implicit F: Monad[F]) = new Transform[Id, F] {
   def apply(a: A): F[A] = F.unit(a)
 }
 
-val join[F](F: Monad[F]) = new Transform[({type f[x] = F[F[x]]})#f, F] {
+def join[F](implicit F: Monad[F]) = new Transform[({type f[x] = F[F[x]]})#f, F] {
   def apply(ffa: F[F[A]]): F[A] = F.join(ffa)
 }
 ```
 
 #### Monads and monoids
 
+Monoids and monads are connected in various ways in category theory.
+
+##### The monad for monoids
+
+The `List` monad can be seen as a theory about monoids. Specifically, the `_.flatten` (monadic `join`) and `List(_)` (monadic `unit`) functions witness that we can add and remove parentheses in a monoid expression. That is, the parenthesization of an expression like `1 + 2 + 3 + 4` doesn't matter. The monad associativity law means that we can remove parentheses in any order we like, and the identity law means we can add them wherever we want.
+
+See [Rúnar's article, "More on monoids and monads"](http://apocalisp.wordpress.com/2010/07/21/more-on-monoids-and-monads/) for more information about this connection.
+
+##### Kleisli categories
+
+Both monoids and monads form _categories_. In fact, we can see a category as a _generalized monoid_. Observe that with a monoid `M`, we can view each element of the monoid as a function of type `M => M`. For example, in the `Int` monoid with addition, these elements are `(_ + 0)`, `(_ + 1)`, `(_ + (-1))`, etc. Then the composition of these functions is the operation of the monoid. We can generalize this notion to consider not just the type `M`, but all types (`A`, `B`, `C`, etc.) and functions not just of type `M => M`, but `A => B` for any types `A` and `B`. Then ordinary function composition is an associative operation, with an identity element which is the `identity` function that just returns its argument. This more general notion does not form a monoid, but a _category_ which is more general. Specifically, it's the _category of Scala types with function composition_. Even more generally, whenever we have _arrows_ (a generalized notion of functions) whose composition is associative and has an identity element, we have a category.
+
+A monad `F` can be described by what's called a [_Kleisli category_](http://en.wikipedia.org/wiki/Kleisli_category). The objects of this category are the ordinary Scala types, but the arrows are _Kleisli arrows_. That is, every arrow in this category is not of the general form `A => B`, but of the more specific form `A => F[B]`. The composition of these arrows is _Kleisli composition_ (given by the `compose` combinator in the chapter) and the identity for Kleisli composition is monadic `unit`. Every monad forms a Kleisli category in this way.
+
+##### Monads are monoids in a category of endofunctors
+
+(See this StackOverflow question and its answers)[http://stackoverflow.com/questions/3870088/a-monad-is-just-a-monoid-in-the-category-of-endofunctors-whats-the-problem].
+
 #### Reader monad
+
+At the end of the chapter we have an exercise for the reader to implement the following monad:
+
+``` scala
+case class Reader[R, A](run: R => A)
+
+object Reader {
+  def readerMonad[R] = new Monad[({type f[x] = Reader[R,x]})#f] {
+    def unit[A](a: => A): Reader[R,A] = ???
+    def flatMap[A,B](st: Reader[R,A])(f: A => Reader[R,B]): Reader[R,B] = ???
+  }
+}
+```
+
+This is the [reader monad](http://blog.originate.com/blog/2013/10/21/reader-monad-for-dependency-injection/). It is called that because it has the ability to _read_ a value of type `R`. In addition to the operations common to all monads (`flatMap`, `join`, `map`, `unit`, etc), it has a primitive operation, `read`:
+
+``` scala
+def read[R]: Reader[R, R] = Reader(r => r)
+```
+
+Note that this is just the identity function!
+
+[In the Scalaz library, this operation is called `ask`](http://docs.typelevel.org/api/scalaz/stable/7.1.0-M3/doc/#scalaz.MonadReader) and is generalized to any reader-like structure (any implementation of `MonadReader`) rather than being specific to `Reader`.
+
+The meaning of `map` in `Reader` is function composition:
+
+``` scala
+def map[R,A,B](f: A => B): Reader[R, A] => Reader[R, B] =
+  Reader(r => f compose r.run)
+```
+
+The meaning of `join` is to pass the same argument as both parameters to a binary function:
+
+``` scala
+def join[R,A](x: Reader[R, Reader[R, A]]): Reader[R, A] =
+  Reader(r => x.run(r).run(r))
+```
+
+And the meaning of `unit` is to ignore the argument:
+
+``` scala
+def unit[R,A](a: A): Reader[R, A] = Reader(_ => a)
+```
+
+The reader monad subsumes (and is simpler than) _dependency injection_. See Rúnar's talks on the reader monad:
+
+["Dead-simple dependency inection", from the 2012 Northeast Scala Symposium in Boston](https://www.youtube.com/watch?v=ZasXwtTRkio)
+["Lambda: the ultimate dependency injection framework", from the 2012 YOW! Summer Conference in Brisbane](http://yow.eventer.com/yow-2012-1012/lambda-the-ultimate-dependency-injection-framework-by-runar-bjarnason-1277)
+
+See also Tony Morris's talk ["Dependency injection without the gymnastics"](http://vimeo.com/44502327) from ETE 2012.
+
+#### Eilenberg-Moore categories
+
+#### Adjunctions
+
+#### Comonads
 
 ### <a id="s4"/> Links
 
