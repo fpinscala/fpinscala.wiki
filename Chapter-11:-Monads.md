@@ -24,7 +24,7 @@ __Contents__
 
 There is a formulation of the monad laws that we don't discuss in the chapter. We talk about the associative law in terms of `flatMap` and `compose` (Kleisli composition), but we can also state it in terms of `join`:
 
-```
+``` scala
 join(join(x)) == join(map(x)(join))
 ```
 
@@ -57,7 +57,7 @@ This is the same as saying that in the expression `((1 + 2) + (3 + 4)) + ((5 + 6
 
 The identity laws in terms of `join` are similarly simple:
 
-```
+``` scala
 join(unit(x)) == x      // left identity
 join(map(x)(unit)) == x // right identity
 ```
