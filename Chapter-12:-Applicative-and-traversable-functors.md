@@ -92,6 +92,8 @@ This is saying that applying `v` to `w` and then applying `u` to that is the sam
 u(v(w)) == (u compose v)(w)
 ```
 
+We might state this law simply as: "function composition in an applicative functor works in the obvious way."
+
 These laws taken together can be seen as saying that we can rewrite any expression involving `unit` or `apply` (and therefore by extension `map2`), into a normalized version having one of the following forms:
 
 ``` scala
