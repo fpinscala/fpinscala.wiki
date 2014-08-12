@@ -1,10 +1,8 @@
 __Contents__
+* [Notes](#notes): Chapter notes and links to further reading related to the content in this chapter
+* [FAQ](#faq): Questions related to the chapter content. Feel free to add questions and/or answers here related to the chapter.
 
-* [Chapter notes](#s3): Official chapter notes
-* [Links](#s4): Additional links to further reading related to the content in this chapter
-* [FAQ](#s2): Frequently asked questions and unfrequently given answers related to the chapter content
-
-### <a id="s3"/> Chapter Notes
+### Notes
 
 #### `State` in Scalaz
 
@@ -110,8 +108,6 @@ case class State[S,A](run: S => TailRec[(A, S)])
 
 This is identical to the `State` data type we present in chapter 6, except that the result type of `run` is `TailRec[(S,A)]` instead of just `(S,A)`. See chapter 13 for a thorough discussion of `TailRec`. The important part is that the _result type_ of the `State` transition function needs to be a data type like `TailRec` that gets run at a later time by a tail recursive trampoline function.
 
-### <a id="s4"/> Links
-
-### <a id="s2"/> FAQ
+### FAQ
 
 
