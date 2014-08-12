@@ -32,7 +32,7 @@ See [this StackOverflow question](http://stackoverflow.com/questions/7861903/wha
 
 #### Applicative laws
 
-In the chapter, we decided to present the `Applicative` laws in terms of `map2`. We find that this works pretty well pedagocically. We used the following laws:
+In the chapter, we decided to present the `Applicative` laws in terms of `map2`. We find that this works pretty well pedagogically. We used the following laws:
 
    * Left identity: `map2(unit(()), fa)((_,a) => a) == fa`
    * Right identity: `map2(fa, unit(()))((a,_) => a) == fa`
