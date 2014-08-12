@@ -1,8 +1,8 @@
 __Contents__
-* [Notes](#s4): Chapter notes and links to further reading related to the content in this chapter
-* [FAQ](#s2): Questions related to the chapter content
+* [Notes](#-notes): Chapter notes and links to further reading related to the content in this chapter
+* [FAQ](#-faq): Questions related to the chapter content
 
-### <a id="s4"/> Notes
+### Notes
 
 See the Wikipedia articles on [functional programming](http://en.wikipedia.org/wiki/Functional_programming) and [referential transparency](http://en.wikipedia.org/wiki/Referential_transparency_%28computer_science%29).
 
@@ -18,5 +18,5 @@ A subtlety in the definition of RT given in the chapter is the meaning of "witho
 
 See for example [What purity is and isn't](http://blog.higher-order.com/blog/2012/09/13/what-purity-is-and-isnt/) for a discussion of purity with regard to an evaluator, and [Is network I/O always worth tracking?](http://pchiusano.github.io/2014-05-21/what-effects-are-worth-tracking.html) for a more philosophical take on what constitutes a side effect.
 
-### <a id="s2"/> FAQ
+### FAQ
 
