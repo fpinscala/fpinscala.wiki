@@ -24,7 +24,7 @@ val corge: F[B] = ???
 val grault: F[C] = map2(quux, corge)(f)
 ```
 
-Here the implementation of `map2` can actually look at the values `quux` and `corge`, and take different paths depending on what they are. For instance, it might rewrite them to a normal form for improved efficiency. If `F` is something like `Future`, it might decide to start immediately evaluating them on different threads.
+Here the implementation of `map2` can actually look at the values `quux` and `corge`, and take different paths depending on what they are. For instance, it might rewrite them to a normal form for improved efficiency. If `F` is something like `Future`, it might decide to start immediately evaluating them on different threads. If the data type `F` is applicative but _not a monad_, then the implementation has this flexibility universally. There is then never any chance that an expression in `F` is going to involve functions of the form `A => F[B]` that it can't see inside of.
 
 The lesson here is that power and flexibility in the interface often restricts power and flexibility in the implementation. And a more restricted interface often gives the implementation more options.
 
