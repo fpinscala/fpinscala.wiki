@@ -1,22 +1,8 @@
-### How to use this page
-
-Please help make this page into the very best resource for a reader of this chapter of the book! You can add questions about the chapter's content or about a particular exercise (which you _or_ someone else can answer), link to alternate answers or relevant blog posts, or just help clean up and curate the content on this page. 
-
-Use this top section for any meta-discussion related to management of this wiki.
-
-***
-
 __Contents__
-* [Exercises](#s1): Listing of exercises with exercise prompts, links to answers (including community provided alternate/corrected answers), and questions about exercises / answers / explanations
-* [FAQ](#s2): Questions related to the chapter content, but not associated with any particular exercise
-* [Notes](#s3): Official chapter notes and discussion about chapter content
-* [Links](#s4): Links to further reading, related to the content in this chapter
+* [Notes](#notes): Chapter notes and links to further reading related to the content in this chapter
+* [FAQ](#faq): Questions related to the chapter content. Feel free to add questions and/or answers here related to the chapter.
 
-### <a id="s1"/> Exercises
-
-### <a id="s2"/> FAQ
-
-### <a id="s3"/> Notes
+### Notes
 
 #### Partial and total functions ####
 
@@ -34,7 +20,7 @@ A program that hangs (by running in an infinite loop) or crashes (by throwing an
 
 #### Total languages ####
 
-Some programming languages are [total languages](http://en.wikipedia.org/wiki/Total_functional_programming), and do not provide facilities for unbounded recursion like Scala does. A program in such a language _provably terminates_, and there are no bottoms. The price of this is that such languages are not Turing complete, since there exist in theory some programs that they cannot express, although the capabilities of total languages like [Agda](http://en.wikipedia.org/wiki/Agda_(programming_language)), [Coq](http://coq.inria.fr/), and [Idris](http://www.idris-lang.org/) are suggesting to us that Turing completeness may not be valuable in practice.
+Some programming languages are [total languages](http://en.wikipedia.org/wiki/Total_functional_programming), and do not provide facilities for unbounded recursion like Scala does. A program in such a language _provably terminates_, and there are no bottoms. The price of this is that such languages are not Turing complete, since there exist in theory some programs that they cannot express, although the capabilities of total languages like [Agda](http://en.wikipedia.org/wiki/Agda_(programming_language)), [Coq](http://coq.inria.fr/), and [Idris](http://www.idris-lang.org/) are suggesting to us that Turing completeness may not be necessary for a large majority of useful programs. Also see the paper [Total Functional Programming](http://www.jucs.org/jucs_10_7/total_functional_programming/jucs_10_07_0751_0768_turner.pdf).
 
 #### Covariance and contravariance ####
 
@@ -73,5 +59,4 @@ We can extend this reasoning to higher-order functions. In `def foo(f: A => B): 
 
 We can always count the position of a polymorphic type this way. Result types are positive, and argument types are negative. The arguments to arguments are positive, arguments to arguments to arguments are negative, and so on.
 
-### <a id="s4"/> Links
-* [Total Functional Programming](http://www.jucs.org/jucs_10_7/total_functional_programming/jucs_10_07_0751_0768_turner.pdf)
+### FAQ
