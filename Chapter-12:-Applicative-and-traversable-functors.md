@@ -30,6 +30,8 @@ The lesson here is that power and flexibility in the interface often restricts p
 
 See [this StackOverflow question](http://stackoverflow.com/questions/7861903/what-are-the-benefits-of-applicative-parsing-over-monadic-parsing) for a discussion of the issue with regard to parsers.
 
+See also the end of the note below on "Applicative laws", for an example of the loss of algebraic reasoning that comes with making an API monadic rather than applicative.
+
 #### Applicative laws
 
 In the chapter, we decided to present the `Applicative` laws in terms of `map2`. We find that this works pretty well pedagogically. We used the following laws:
@@ -94,7 +96,9 @@ u(v(w)) == (u compose v)(w)
 
 We might state this law simply as: "function composition in an applicative functor works in the obvious way."
 
-These laws taken together can be seen as saying that we can rewrite any expression involving `unit` or `apply` (and therefore by extension `map2`), into a normalized version having one of the following forms:
+##### Applicative normal form
+
+The applicative laws taken together can be seen as saying that we can rewrite any expression involving `unit` or `apply` (and therefore by extension `map2`), into a normal form having one of the following shapes:
 
 ``` scala
 pure(x)          // for some x
@@ -104,11 +108,31 @@ map3(x, y, z)(f) // for some x, y, z, and f
 // etc.
 ```
 
-Where `x`, `y`, `z`, and `f` do not involve the `Applicative` primitives at all. That is, every expression in an applicative functor `A` can be seen as lifting some pure function `f` over a number of arguments in `A`.
+Where `f`, `x`, `y`, and `z` do not involve the `Applicative` primitives at all. That is, every expression in an applicative functor `A` can be seen as lifting some pure function `f` over a number of arguments in `A`.
+
+Note that this reasoning is lost if expressions like `x`, `y`, `z` make use of `flatMap` when the applicative happens to be a monad. The applicative laws amount to saying that the arguments to `map`, `map2`, `map3`, etc can be reasoned about independently, and an expression like `flatMap(x)(f)` explicitly introduces a dependency (so that the result of `f` depends on `x`). See the note above on "The cost of power".
 
 #### Applicatives in Scalaz
 
+[The Scalaz library](http://github.com/scalaz/scalaz) provides an [`Applicative` trait.](http://docs.typelevel.org/api/scalaz/stable/7.1.0-M3/doc/#scalaz.Applicative). In this trait, `map2` et al are called `lift2`, `lift3`, and so on.
+
+The `scalaz.syntax.applicative` object supplies implicit syntax for applicatives to lift a function of arbitrary arity:
+
+``` scala
+(x |@| y |@| z)(f)
+```
+
+This is equivalent to `lift3(x, y, z)(f)`.
+
 #### Traversable functors
+
+For further reading on traversable functors, see:
+
+[Applicative Programming with Effects](http://www.soi.city.ac.uk/~ross/papers/Applicative.html), by Conor McBride and Ross Paterson. Published in _Journal of Functional Programming_, 2008.
+
+[The Essence of the Iterator Pattern](http://web.comlab.ox.ac.uk/oucl/work/jeremy.gibbons/publications/#iterator), by Jeremy Gibbons and Bruno Oliveira. Published in _Mathematically-Structured Functional Programming_, 2006.
+
+[An Investigation of the Laws of Traversals](http://arxiv.org/pdf/1202.2919), by Mauro Jaskelioff and Ondrej Rypacek, published in _Mathematically-Structured Functional Programming_, 2012.
 
 #### Monad transformers
 
