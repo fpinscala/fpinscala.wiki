@@ -1,3 +1,7 @@
+__Contents__
+* [Notes](#notes): Chapter notes and links to further reading related to the content in this chapter
+* [FAQ](#faq): Questions related to the chapter content. Feel free to add questions and/or answers here related to the chapter.
+
 ### Notes
 
 #### The cost of power
@@ -159,7 +163,6 @@ For example, [`OptionT`](http://docs.typelevel.org/api/scalaz/stable/7.1.0-M3/do
 
 * Brent Yorgey's [Typeclassopedia](http://www.haskell.org/haskellwiki/Typeclassopedia) is a great resource on `Monad`, `Applicative`, `Traverse` and other type classes.
 
-
-### <a id="s2"/> FAQ
+### FAQ
 
 
