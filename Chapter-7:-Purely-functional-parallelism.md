@@ -1,9 +1,8 @@
 __Contents__
-* [Chapter notes](#s3): Official chapter notes
-* [Links](#s4): Additional links to further reading, related to the content in this chapter
-* [FAQ](#s2): Questions related to the chapter content, but not associated with any particular exercise
+* [Notes](#notes): Chapter notes and links to further reading related to the content in this chapter
+* [FAQ](#faq): Questions related to the chapter content. Feel free to add questions and/or answers here related to the chapter.
 
-### <a id="s3"/> Chapter notes
+### Notes
 
 FP has a long history of using combinator libraries for expressing parallelism, and there are a lot of variations of the general idea. The main design choices in this sort of library are around how explicit to make the _forking_ and _joining_ of parallel computations. That is, should the API force the programmer to be fully explicit about when parallel tasks are being forked off into a separate logical thread, or should this be done automatically? And similarly, when waiting for the results of multiple logical threads (say, for the implementation of `map2`), should the order of these joins be something the programmer explicitly specifies or chosen by the framework? 
 
@@ -34,7 +33,5 @@ case class MapPar[A,+B](par: Par[A], f: A => B) extends Par[B]
 
 Baking ad hoc optimization rules like this into our data type works, but it can sometimes get unwieldy, and it's not very modular (we don't get to reuse code if there's some other data type needing similar optimizations). There are various ways of factoring out these sorts of optimizations so our core data type (be it `Par` or some other type) stays clean, and the optimization is handled as a separate concern. Edward Kmett has a nice [blog series discussing this approach](http://comonad.com/reader/2011/free-monads-for-less/). Before embarking on that series you'll need to be familiar with the content in part 3 of this book, and you should read [the Haskell appendix](https://github.com/pchiusano/fpinscala/wiki/A-brief-introduction-to-Haskell,-and-why-it-matters) as well.
 
-### <a id="s4"/> Links
-
-### <a id="s2"/> FAQ
+### FAQ
 
