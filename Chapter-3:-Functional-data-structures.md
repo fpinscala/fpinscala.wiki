@@ -1,23 +1,8 @@
-### How to use this page
-
-Please help make this page into the very best resource for a reader of this chapter of the book! You can add questions about the chapter's content or about a particular exercise (which you _or_ someone else can answer), link to alternate answers or relevant blog posts, or just help clean up and curate the content on this page. 
-
-Use this top section for any meta-discussion related to management of this wiki.
-
-***
-
 __Contents__
-* [Exercises](#s1): Listing of exercises with exercise prompts, links to answers (including community provided alternate/corrected answers), and questions about exercises / answers / explanations
-* [FAQ](#s2): Questions related to the chapter content, but not associated with any particular exercise
-* [Notes](#s3): Official chapter notes and discussion about chapter content
-* [Links](#s4): Links to further reading, related to the content in this chapter
+* [Notes](#notes): Chapter notes and links to further reading related to the content in this chapter
+* [FAQ](#faq): Questions related to the chapter content. Feel free to add questions and/or answers here related to the chapter.
 
-### <a id="s1"/> Exercises
-
-### <a id="s2"/> FAQ
-
-### <a id="s3"/> Notes
-
+### Notes
 
 The Wikipedia article on [algebraic data types](http://en.wikipedia.org/wiki/Algebraic_data_type) has further discussion about the theory behind ADTs.
 
@@ -74,3 +59,6 @@ See the [Scala Language Specification](http://www.scala-lang.org/docu/files/Scal
 
 * [Object-Oriented Programming Versus
 Abstract Data Types](http://www.cs.utexas.edu/users/wcook/papers/OOPvsADT/CookOOPvsADT90.pdf)
+
+
+### FAQ
