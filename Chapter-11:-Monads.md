@@ -1,23 +1,3 @@
-### How to use this page
-
-Please help make this page into the very best resource for a reader of this chapter of the book! You can add questions about the chapter's content or about a particular exercise (which you _or_ someone else can answer), link to alternate answers or relevant blog posts, or just help clean up and curate the content on this page. 
-
-Use this top section for any meta-discussion related to management of this wiki.
-
-Unprocessed questions - 
-
-***
-
-__Contents__
-* [Exercises](#s1): Listing of exercises with exercise prompts, links to answers (including community provided alternate/corrected answers), and questions about exercises / answers / explanations
-* [FAQ](#s2): Questions related to the chapter content, but not associated with any particular exercise
-* [Chapter notes](#s3): Official chapter notes
-* [Links](#s4): Additional links to further reading, related to the content in this chapter
-
-### <a id="s1"/> Exercises
-
-### <a id="s2"/> FAQ
-
 ### <a id="s3"/> Chapter notes
 
 #### Monad laws through `join`
@@ -225,10 +205,104 @@ The monad whose EM category is just the category of Scala types is `Id` (the ide
 
 #### Adjunctions
 
+An [_adjunction_](http://docs.typelevel.org/api/scalaz/stable/7.1.0-M3/doc/#scalaz.Adjunction) consists of a pair of functors in a certain relationship to one another. Stated in `Scala`, it is an implementation of this interface:
+
+``` scala
+trait Adjunction[F[_], G[_]] {
+  def unit[A](a: A): G[F[A]]
+  def counit[A](fga: F[G[A]]): A
+
+  def F: Functor[F]
+  def G: Functor[G]
+}
+```
+
+`counit` is pronounced "co-unit", not "cow-knit".
+
+We say that `F` is _left adjoint_ to `G`, written `F ⊣ G` in mathematical notation.
+
+There are two laws of adjunctions:
+
+  1. `counit(F.map(x)(unit)) == x`
+  2. `G.map(unit(x))(counit) == x`
+
+Another way to view an adjunction is that there is an isomorphism between the types `F[A] => B` and `A => G[B]`:
+
+``` scala
+def leftAdjunct[A,B](k: F[A] => B): A => G[B] =
+  a => G.map(unit(a))(k)
+def rightAdjunct[A,B](k: A => G[B]): F[A] => B =
+  fa => counit(F.map(fa)(k))
+```
+
+An adjunction has the property that `G[F[_]]` is a monad:
+
+``` scala
+def join[A](g: G[F[G[F[A]]]]): G[F[A]] =
+  G.map(g)(counit)
+def map[A,B](g: G[F[A]])(f: A => B): G[F[B]] =
+  G.map(F.map(f))
+def flatMap[A,B](g: G[F[A]])(f: A => G[F[B]]): G[F[B]] =
+  join(map(g)(f))
+```
+
+For example, the `State` monad is formed by the adjoint functors `(_, S)` and `S => _`.
+
+In fact, _every monad_ is formed by an adjunction.
+
 #### Comonads
+
+[Dually](http://en.wikipedia.org/wiki/Dual_%28mathematics%29), the composite functor `F[G[A]]` is a [comonad](http://docs.typelevel.org/api/scalaz/stable/7.1.0-M3/doc/#scalaz.Comonad). A comonad is exactly like a monad, except the direction of the function arrows is reversed:
+
+``` scala
+trait Comonad[F[_]] {
+  def counit[A](a: F[A]): A
+  def extend[A,B](a: F[A])(f: F[A] => B): F[B]
+}
+```
+
+Instead of a `unit` that goes from `A` to `F[A]`, we have a `counit` that goes from `F[A]` to `A`. And instead of a `flatMap` that takes a function of type `A => F[B]`, we have `extend` that takes a function going the other way: `F[A] => B`.
+
+A simple example of a comonad is the _reader_ comonad:
+
+``` scala
+type Coreader[R,A] = (A,R)
+
+val readerComonad[R] = new Comonad[({type f[x] = Coreader[R,x]})#f] {
+  def counit[A](a: (A,R)) = a._1
+  def extend[A,B](a: (A,R))(f: (A,R) => B) = 
+    (f(a), a._2)
+}
+```
+
+How is this a _reader_? What is it reading? Well, there is a primitive `read` operation:
+
+``` scala
+def read[R](ar: (A,R)): R = ar._2
+```
+
+The reader comonad models computations that have a context (or configuration) of type `R`. The value computed so far is the `A`, and we can always read the context to copy it into our working memory. It supports the same operations as the reader monad and serves essentially the same purpose.
+
+Note that unlike the reader _monad_ which is a function `R => A`, the reader _comonad_ is a pair `(A, R)`. The latter is _left adjoint_ to the former and their adjunction forms the `State` monad.
+
+But their adjunction therefore also forms a comonad! The "dual" of the `State` monad in this sense is the `Store` comonad
+
+``` scala
+case class Store[S](s: S, f: S => A)
+```
+
+The `Store` comonad essentially models a Moore machine. The current state of the machine is `s`, and the output function is `f`. Note that the output depends only on the current state.
+
+The type `A => Store[S, A]` is one possible representation of a [Lens](http://docs.typelevel.org/api/scalaz/stable/7.1.0-M3/doc/#scalaz.package$$Lens$).
+
+Other useful comonads include [Rose Trees](http://docs.typelevel.org/api/scalaz/stable/7.1.0-M3/doc/#scalaz.Tree), [Nonempty lists](http://docs.typelevel.org/api/scalaz/stable/7.1.0-M3/doc/#scalaz.NonEmptyList), [zippers over lists](http://docs.typelevel.org/api/scalaz/stable/7.1.0-M3/doc/#scalaz.Zipper), [zippers over trees](http://docs.typelevel.org/api/scalaz/stable/7.1.0-M3/doc/#scalaz.TreeLoc), and [cofree comonads](http://docs.typelevel.org/api/scalaz/stable/7.1.0-M3/doc/#scalaz.Cofree).
 
 ### <a id="s4"/> Links
 
 * [The essence of functional programming](http://www.eliza.ch/doc/wadler92essence_of_FP.pdf) by Philip Wadler.
 * [Notions of computation and monads](http://www.disi.unige.it/person/MoggiE/ftp/ic91.pdf) by Eugenio Moggi.
+
+### <a id="s2"/> FAQ
+
+Feel free to add your questions here.
 
