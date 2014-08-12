@@ -13,7 +13,7 @@ The [Scalaz library](http://github.com/scalaz/scalaz) supplies a [`State` data t
 You do not need to understand this more general type if you just want to use `State[S,A]`. But the general type has two additional features:
 
   1. The start state and end state of a state transition can have different types. That is, it's not necessarily a transition `S => (S, A)`, but `S1 => (S2, A)`. The ordinary `State` type is where `S1` and `S2` are fixed to be the same type.
-  2. It is a [_monad transformer_](http://en.wikipedia.org/wiki/Monad_transformer) (see chapter 11). The type of a state transition is not `S => (S, A)`, but `S => F[(S, A)]` for some [monad](http://en.wikipedia.org/wiki/Monad_%28functional_programming%29) `F` (see chapter 11). The monad transformer allows us to bind across `F` and `State` in one operation. The ordinary `State` type is where this monad is fixed to be the identity monad `Id`.
+  2. It is a [_monad transformer_](http://en.wikipedia.org/wiki/Monad_transformer) (see chapter 12). The type of a state transition is not `S => (S, A)`, but `S => F[(S, A)]` for some [monad](http://en.wikipedia.org/wiki/Monad_%28functional_programming%29) `F` (see chapter 11). The monad transformer allows us to bind across `F` and `State` in one operation. The ordinary `State` type is where this monad is fixed to be the identity monad `Id`.
 
 #### Pseudorandom number generation
 

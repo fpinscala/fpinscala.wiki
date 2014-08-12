@@ -1,32 +1,123 @@
-### How to use this page
+### Notes
 
-Please help make this page into the very best resource for a reader of this chapter of the book! You can add questions about the chapter's content or about a particular exercise (which you _or_ someone else can answer), link to alternate answers or relevant blog posts, or just help clean up and curate the content on this page. 
+#### The cost of power
 
-Use this top section for any meta-discussion related to management of this wiki.
+There is a tradeoff between applicative APIs and monadic ones. Monadic APIs are strictly more powerful and flexible, but the cost is a certain loss of algebraic reasoning.
 
-Unprocessed questions - 
+The difference is easy to demonstrate in theory, but takes some experience to fully appreciate in practice.
 
-***
+Consider composition in a monad, via `compose` (Kleisli composition):
 
-__Contents__
-* [Exercises](#s1): Listing of exercises with exercise prompts, links to answers (including community provided alternate/corrected answers), and questions about exercises / answers / explanations
-* [FAQ](#s2): Questions related to the chapter content, but not associated with any particular exercise
-* [Notes](#s3): Official chapter notes
-* [Links](#s4): Additional links to further reading, related to the content in this chapter
+``` scala
+val foo: A => F[B] = ???
+val bar: B => F[C] = ???
+val baz: A => F[C] = bar compose foo
+```
 
-### <a id="s1"/> Exercises
+There is no way that the implementation of the `compose` function in the `Monad[F]` instance can inspect the values `foo` and `bar`. They are functions, so the only way to "see inside" them is to give them arguments. The values of type `F[B]` and `F[C]` respectively are not determined until the composite function _runs_.
+
+Contrast this with combining values with `map2`:
+
+``` scala
+val quux: F[A] = ???
+val corge: F[B] = ???
+val grault: F[C] = map2(quux, corge)(f)
+```
+
+Here the implementation of `map2` can actually look at the values `quux` and `corge`, and take different paths depending on what they are. For instance, it might rewrite them to a normal form for improved efficiency. If `F` is something like `Future`, it might decide to start immediately evaluating them on different threads.
+
+The lesson here is that power and flexibility in the interface often restricts power and flexibility in the implementation. And a more restricted interface often gives the implementation more options.
+
+See [this StackOverflow question](http://stackoverflow.com/questions/7861903/what-are-the-benefits-of-applicative-parsing-over-monadic-parsing) for a discussion of the issue with regard to parsers.
+
+#### Applicative laws
+
+In the chapter, we decided to present the `Applicative` laws in terms of `map2`. We find that this works pretty well pedagocically. We used the following laws:
+
+   * Left identity: `map2(unit(()), fa)((_,a) => a) == fa`
+   * Right identity: `map2(fa, unit(()))((a,_) => a) == fa`
+   * Associativity: `product(product(fa, fb),fc) == map(product(fa, product(fb, fc)))(assoc)`
+   * Naturality: `map2(a,b)(productF(f,g)) == product(map(a)(f), map(b)(g))`
+
+But there are other ways to state the laws for `Applicative`. Commonly the laws for applicative are stated in terms of `apply`, which is sometimes called _idiomatic function application_ (where the "idiom" is `F`):
+
+``` scala
+def apply[A,B](ff: F[A => B], fa: F[A]): F[B] =
+  map2(ff, fa)(_(_))
+```
+
+The laws for `apply` are _identity_, _homomorphism_, _interchange_, and _composition_.
+
+##### Identity law
+
+The identity law for `apply` is stated as:
+
+``` scala
+apply(unit(id), v) == v
+```
+
+That is, `unit` of the identity function is an identity for `apply`.
+
+##### Homomorphism law
+
+The homomorphism law for `apply` is stated as:
+
+``` scala
+apply(unit(f), unit(x)) == unit(f(x))
+```
+
+In other words, idiomatic function application on `unit`s is the same as the `unit` of regular function application. In more precise words, `unit` is a homomorphism from `A` to `F[A]` with regard to function application.
+
+##### Interchange law
+
+The interchange law for `apply` is stated as:
+
+``` scala
+apply(u, unit(y)) == apply(unit(_(y)), u)
+```
+
+This law is essentially saying that `unit` is not allowed to carry an effect with regard to any implementation of our applicative functor. If one argument to `apply` is a `unit`, then the other can appear in either position. In other words, it should not matter when we evaluate a `unit`.
+
+##### Composition
+
+The composition law for `apply` is stated as:
+
+``` scala
+apply(u, apply(v, w)) == apply(apply(apply(unit(f => g => f compose g), u), v), w)
+```
+
+This is saying that applying `v` to `w` and then applying `u` to that is the same as applying composition to `u`, then `v`, and then applying the composite function to `w`. Intuitively it's saying the same as:
+
+``` scala
+u(v(w)) == (u compose v)(w)
+```
+
+These laws taken together can be seen as saying that we can rewrite any expression involving `unit` or `apply` (and therefore by extension `map2`), into a normalized version having one of the following forms:
+
+``` scala
+pure(x)          // for some x
+map(x)(f)        // for some x and f
+map2(x, y)(f)    // for some x, y, and f
+map3(x, y, z)(f) // for some x, y, z, and f
+// etc.
+```
+
+Where `x`, `y`, `z`, and `f` do not involve the `Applicative` primitives at all. That is, every expression in an applicative functor `A` can be seen as lifting some pure function `f` over a number of arguments in `A`.
+
+#### Applicatives in Scalaz
+
+#### Traversable functors
+
+#### Monad transformers
+
+#### Typeclassopedia
+
+### <a id="s4"/> Links
+
+* [Applicative Programming with Effects](http://www.soi.city.ac.uk/~ross/papers/Applicative.html)
+
+* [The essence of form abstraction](http://groups.inf.ed.ac.uk/links/formlets/) talks about writing compositional web forms using applicative functors.
 
 ### <a id="s2"/> FAQ
 
-### <a id="s3"/> Notes
 
-TODO: Discuss ways of converting between validation and regular either-style error handling, alternate formulations of laws, links to applicative paper, essence of iterator, alternate ways of representing applicative. laws for traverse
-
-mention non-monadic parser combinators
-
-monad transformers
-
-arrows categories, comonads, typeclassopedia
-
-### <a id="s4"/> Links
-* [Applicative Programming with Effects](http://www.soi.city.ac.uk/~ross/papers/Applicative.html)
