@@ -1,6 +1,6 @@
 __Contents__
-* [Notes](#-notes): Chapter notes and links to further reading related to the content in this chapter
-* [FAQ](#-faq): Questions related to the chapter content
+* [Notes](#notes): Chapter notes and links to further reading related to the content in this chapter
+* [FAQ](#faq): Questions related to the chapter content
 
 ### Notes
 
