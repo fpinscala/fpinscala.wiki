@@ -1,7 +1,6 @@
 __Contents__
-* [Notes](#notes): Official chapter notes
-* [Links](#links): Additional links to further reading, related to the content in this chapter
-* [FAQ](#-faq): Questions related to the chapter content
+* [Notes](#notes): Chapter notes and links to further reading related to the content in this chapter
+* [FAQ](#faq): Questions related to the chapter content. Feel free to add questions and/or answers here related to the chapter.
 
 ### Notes
 
@@ -66,9 +65,4 @@ def array[A,B](value: Parser[A])(f: List[A] => B): Parser[B] =
 
 This parses a JSON array, but rather than building a `JArray`, immediately converts the result to `B` using the given function, where `B` might be some more meaningful type. The same strategy can be applied for the rest of the grammar.
 
-### <a id="s4"/> Links
-
-[Argonaut, a purely functional JSON library for Scala](http://argonaut.io/)
-
-### <a id="s2"/> FAQ
-
+### FAQ
