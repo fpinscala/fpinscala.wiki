@@ -1,9 +1,8 @@
 __Contents__
-* [Chapter Notes](#s3): Official chapter notes
-* [FAQ](#s2): Questions related to the chapter content
-* [Links](#s4): Additional links to further reading, related to the content in this chapter
+* [Notes](#notes): Chapter notes and links to further reading related to the content in this chapter
+* [FAQ](#faq): Questions related to the chapter content. Feel free to add questions and/or answers here related to the chapter.
 
-### <a id="s3"/> Notes
+### Notes
 
 The style of combinator library for testing we developed in this chapter was introduced in a 2000 paper by Koen Claessen and John Hughes, [QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs](http://www.eecs.northwestern.edu/~robby/courses/395-495-2009-fall/quick.pdf) (PDF). In that paper, they presented a Haskell library, called [QuickCheck](http://en.wikipedia.org/wiki/QuickCheck), which became quite popular in the FP world and has inspired similar libraries in other languages, including [ScalaCheck](https://github.com/rickynils/scalacheck/wiki/User-Guide). Many programmers who adopt this style of testing find it to be extraordinarily effective (see, for instance, this [experience report](http://blog.moertel.com/pages/seven-lessons-from-the-icfp-programming-contest) on [Tom Moertel's blog](http://blog.moertel.com/)).
 
@@ -26,7 +25,5 @@ Similar ideas have been used for testing thread safety of concurrent programs. (
 
 Lastly, we mention that one design goal of some libraries in this style is to avoid having to _explicitly_ construct generators. The QuickCheck library makes use of a Haskell type class to provide instances of `Gen` "automatically", and this idea has also been borrowed by [ScalaCheck](https://github.com/rickynils/scalacheck/wiki/User-Guide). This can certainly be convenient, especially for simple examples, though we often find that explicit generators are necessary to capture all the interesting constraints on the shape or form of the inputs to a function.
 
-### <a id="s4"/> Links
-
-### <a id="s2"/> FAQ
+### FAQ
 
