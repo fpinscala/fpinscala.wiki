@@ -1,3 +1,7 @@
+__Contents__
+* [Notes](#notes): Chapter notes and links to further reading related to the content in this chapter
+* [FAQ](#faq): Questions related to the chapter content. Feel free to add questions and/or answers here related to the chapter.
+
 ### Notes
 
 Monads were discovered as a way of embedding effectful code into a pure language in the early 1990s--see the 1992 Phillip Wadler paper [The essence of functional programming](http://homepages.inf.ed.ac.uk/wadler/papers/essence/essence.ps) and also [Imperative functional programming](http://homepages.inf.ed.ac.uk/wadler/papers/imperative/imperative.ps) by Simon Peyton Jones (one of the creators of Haskell) and Wadler.
