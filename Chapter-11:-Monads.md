@@ -1,4 +1,9 @@
-### <a id="s3"/> Chapter notes
+__Contents__
+* [Notes](#notes): Chapter notes and links to further reading related to the content in this chapter
+* [FAQ](#faq): Questions related to the chapter content. Feel free to add questions and/or answers here related to the chapter.
+* [Links](#links): Links to more reading
+
+### Notes
 
 #### Monad laws through `join`
 
@@ -297,12 +302,12 @@ The type `A => Store[S, A]` is one possible representation of a [Lens](http://do
 
 Other useful comonads include [Rose Trees](http://docs.typelevel.org/api/scalaz/stable/7.1.0-M3/doc/#scalaz.Tree), [Nonempty lists](http://docs.typelevel.org/api/scalaz/stable/7.1.0-M3/doc/#scalaz.NonEmptyList), [zippers over lists](http://docs.typelevel.org/api/scalaz/stable/7.1.0-M3/doc/#scalaz.Zipper), [zippers over trees](http://docs.typelevel.org/api/scalaz/stable/7.1.0-M3/doc/#scalaz.TreeLoc), and [cofree comonads](http://docs.typelevel.org/api/scalaz/stable/7.1.0-M3/doc/#scalaz.Cofree).
 
-### <a id="s4"/> Links
+### Links
 
 * [The essence of functional programming](http://www.eliza.ch/doc/wadler92essence_of_FP.pdf) by Philip Wadler.
 * [Notions of computation and monads](http://www.disi.unige.it/person/MoggiE/ftp/ic91.pdf) by Eugenio Moggi.
 
-### <a id="s2"/> FAQ
+### FAQ
 
 Feel free to add your questions here.
 
