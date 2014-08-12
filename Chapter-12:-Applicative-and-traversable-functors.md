@@ -110,7 +110,7 @@ map3(x, y, z)(f) // for some x, y, z, and f
 
 Where `f`, `x`, `y`, and `z` do not involve the `Applicative` primitives at all. That is, every expression in an applicative functor `A` can be seen as lifting some pure function `f` over a number of arguments in `A`.
 
-Note that this reasoning is lost if expressions like `x`, `y`, `z` make use of `flatMap` when the applicative happens to be a monad. The applicative laws amount to saying that the arguments to `map`, `map2`, `map3`, etc can be reasoned about independently, and an expression like `flatMap(x)(f)` explicitly introduces a dependency (so that the result of `f` depends on `x`). See the note above on "The cost of power".
+Note that this reasoning is lost when the applicative happens to be a monad and the expressions involve `flatMap`. The applicative laws amount to saying that the arguments to `map`, `map2`, `map3`, etc can be reasoned about independently, and an expression like `flatMap(x)(f)` explicitly introduces a dependency (so that the result of `f` depends on `x`). See the note above on "The cost of power".
 
 #### Applicatives in Scalaz
 
@@ -128,21 +128,37 @@ This is equivalent to `lift3(x, y, z)(f)`.
 
 For further reading on traversable functors, see:
 
-[Applicative Programming with Effects](http://www.soi.city.ac.uk/~ross/papers/Applicative.html), by Conor McBride and Ross Paterson. Published in _Journal of Functional Programming_, 2008.
-
 [The Essence of the Iterator Pattern](http://web.comlab.ox.ac.uk/oucl/work/jeremy.gibbons/publications/#iterator), by Jeremy Gibbons and Bruno Oliveira. Published in _Mathematically-Structured Functional Programming_, 2006.
+
+[Applicative Programming with Effects](http://www.soi.city.ac.uk/~ross/papers/Applicative.html), by Conor McBride and Ross Paterson. Published in _Journal of Functional Programming_, 2008.
 
 [An Investigation of the Laws of Traversals](http://arxiv.org/pdf/1202.2919), by Mauro Jaskelioff and Ondrej Rypacek, published in _Mathematically-Structured Functional Programming_, 2012.
 
+##### Laws of traversable functors
+
+`Traverse[T[_]]` has two laws. There are many ways to state them, but here is one:
+
+  * Identity law: `sequence[Id,A](xs)` = `xs`. That is, traversing in the identity applicative (`type Id[X] = X`) has no effect.
+  * Fusion law: `sequence[({type f[x] = F[G[x]]})#f, A](xs)` = `map(sequence[F,G[A]](xs))(sequence[G,A])`. That is, traversal in `F[_]` followed by traversal in `G[_]` can be fused into one traversal in the composite applicative `F[G[_]]`.
+
 #### Monad transformers
 
-#### Typeclassopedia
+A _monad transformer_ is a data type that composes a particular monad with any other monad, giving us a composite monad that shares the behavior of both.
+
+There is no general way of composing monads. Therefore we have to have a specific transformer for each monad.
+
+For example, [`OptionT`](http://docs.typelevel.org/api/scalaz/stable/7.1.0-M3/doc/#scalaz.OptionT) is a monad transformer that adds the behavior of `Option` to any other monad. The type `OptionT[M, A]` behaves like the composite monad `M[Option[_]]`. Its `flatMap` method binds over both the `M` and the `Option` inside, saving us from having to do the gymanstics of binding over both.
+
+[Scalaz](http://github.com/scalaz/scalaz) provides many more monad transformers, including `StateT`, `WriterT`, `EitherT`, and `ReaderT` (also known as `Kleisli`).
 
 ### <a id="s4"/> Links
 
 * [Applicative Programming with Effects](http://www.soi.city.ac.uk/~ross/papers/Applicative.html)
 
 * [The essence of form abstraction](http://groups.inf.ed.ac.uk/links/formlets/) talks about writing compositional web forms using applicative functors.
+
+* Brent Yorgey's [Typeclassopedia](http://www.haskell.org/haskellwiki/Typeclassopedia) is a great resource on `Monad`, `Applicative`, `Traverse` and other type classes.
+
 
 ### <a id="s2"/> FAQ
 
