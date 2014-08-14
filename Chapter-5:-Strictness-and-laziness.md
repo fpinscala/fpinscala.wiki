@@ -10,6 +10,8 @@ __Contents__
 
 In short, "non-strict" just means "not strict". There are many possible [evaluation strategies](http://en.wikipedia.org/wiki/Evaluation_strategy) one could employ when evaluating a program, and [strict evaluation](http://en.wikipedia.org/wiki/Strict_evaluation) is one of them. [Non-strict evaluation](http://en.wikipedia.org/wiki/Non-strict_evaluation#Non-strict_evaluation) is a _class_ of evaluation strategies, and [lazy evaluation](http://en.wikipedia.org/wiki/Lazy_evaluation) is one non-strict strategy (also known as "call-by-need").
 
+The chapter explains that when an expression does not terminate, it is said to evaluate to _bottom_.  At first glance this is counter intuitive because there is a natural tendency to think of infinity as having _no_ bottom.  But the bottom to which the chapter refers is actually the [bottom type](http://en.wikipedia.org/wiki/Bottom_type). See Haskell's definition of [bottom](http://www.haskell.org/haskellwiki/Bottom) for a more thorough description. Scala refers to it as [Nothing](http://www.scala-lang.org/api/current/#scala.runtime.Nothing$), which is at the _bottom_ of the inheritance hierarchy.
+
 In Scala, non-strict arguments are sometimes called "by name" arguments, in reference to the fact that the evaluation strategy Scala employs for those arguments is [call-by-name](http://en.wikipedia.org/wiki/Call_by_name#Call_by_name). We can turn an argument into call-by-need by caching it in a `lazy val` inside the function:
 
 ``` scala
