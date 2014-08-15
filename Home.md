@@ -4,6 +4,12 @@ This guide is a community-built and maintained resource for readers of [the book
 
 This is a wiki, so no need to ask for permission to edit, create, or rearrange content. But check out the template used by some of the existing chapter pages before contributing, and try to follow that in any pages or content you create.
 
+__About the chapter notes:__
+
+Chapter notes provide historical context, links to further reading, and additional discussion or connections to help tie the material we've covered in this book to the larger practice and research of the FP community. If you're interested, we encourage you to do some Wikipedia surfing and further exploration using some of the content covered here as a branching-off point.
+
+Many of the chapter notes link to resources that use the [Haskell language](http://www.haskell.org). We recommend reading the [brief introduction to Haskell](A-brief-introduction-to-Haskell,-and-why-it-matters), which gives an overview of Haskell for Scala programmers.
+
 __Chapters:__
 
 * [Chapter 1: What is functional programming?](https://github.com/fpinscala/fpinscala/wiki/Chapter-1:-What-is-functional-programming%3F)
@@ -21,7 +27,3 @@ __Chapters:__
 * [Chapter 13: External effects and I/O](https://github.com/fpinscala/fpinscala/wiki/Chapter-13:-External-effects-and-IO)
 * [Chapter 14: Local effects and mutable state](https://github.com/fpinscala/fpinscala/wiki/Chapter-14:-Local-effects-and-mutable-state)
 * [Chapter 15: Stream processing and incremental I/O](https://github.com/fpinscala/fpinscala/wiki/Chapter-15:-Stream-processing-and-incremental-IO)
-
-__About the chapter notes:__
-
-Chapter notes provide historical context, links to further reading, and additional discussion or connections to help tie the material we've covered in this book to the larger practice and research of the FP community. If you're interested, we encourage you to do some Wikipedia surfing and further exploration using some of the content covered here as a branching-off point.
