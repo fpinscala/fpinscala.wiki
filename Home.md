@@ -27,3 +27,12 @@ __Chapters:__
 * [Chapter 13: External effects and I/O](https://github.com/fpinscala/fpinscala/wiki/Chapter-13:-External-effects-and-IO)
 * [Chapter 14: Local effects and mutable state](https://github.com/fpinscala/fpinscala/wiki/Chapter-14:-Local-effects-and-mutable-state)
 * [Chapter 15: Stream processing and incremental I/O](https://github.com/fpinscala/fpinscala/wiki/Chapter-15:-Stream-processing-and-incremental-IO)
+
+### Getting answers to your questions ###
+
+If you have any questions about the book, or about functional programming in Scala (or in general), here are some suggestions:
+
+  * Ask on the [scala-functional mailing list](https://groups.google.com/forum/#!forum/scala-functional)
+  * Talk to [Paul](http://twitter.com/pchiusano) and [Rúnar](http://twitter.com/runarorama) directly on Twitter.
+  * For questions regarding functional programming with the Scalaz library, ask on the [Scalaz mailing list](https://groups.google.com/forum/#!forum/scalaz).
+  * Post your question here on the Wiki.
