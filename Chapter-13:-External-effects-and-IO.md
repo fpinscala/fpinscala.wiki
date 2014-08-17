@@ -47,6 +47,10 @@ def headOption[A](a: List[A]): Option[A]
 
 Even though `headOption` is polymorphic, we would need to explicitly wrap it in a `Translate[List,Option]` if we ever needed to use it polymorphically in a first-class way. Another drawback of this approach is that we require separate versions of `Translate` for different "shapes" of the input and output type constructors--for instance, in chapter 14, we define a type `RunnableST`, which would typically just be represented using a universally quantified ordinary value, without needing wrapping in a new type.
 
+### Links
+
+See (Free Monads and Free Monoids)[http://blog.higher-order.com/blog/2013/08/20/free-monads-and-free-monoids/] for more information about what "free" means.
+
 ### FAQ
 
 Feel free to add questions (and answers) here related to the content of this chapter.
