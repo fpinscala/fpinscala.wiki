@@ -1,5 +1,6 @@
 __Contents__
 * [Notes](#notes): Chapter notes and links to further reading related to the content in this chapter
+* [Links](#links): Links to more reading
 * [FAQ](#faq): Questions related to the chapter content. Feel free to add questions and/or answers here related to the chapter.
 
 ### Notes
