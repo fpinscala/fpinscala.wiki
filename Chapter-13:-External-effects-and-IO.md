@@ -49,7 +49,7 @@ Even though `headOption` is polymorphic, we would need to explicitly wrap it in 
 
 ### Links
 
-See (Free Monads and Free Monoids)[http://blog.higher-order.com/blog/2013/08/20/free-monads-and-free-monoids/] for more information about what "free" means.
+See [Free Monads and Free Monoids](http://blog.higher-order.com/blog/2013/08/20/free-monads-and-free-monoids/) for more information about what "free" means.
 
 ### FAQ
 
