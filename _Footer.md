@@ -1,1 +1,1 @@
-All content on this wiki is licensed [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/), and contributors to this wiki agree to license their contributions using this license.
+All content on this wiki, including code and documentation, is licensed using [the MIT license](http://opensource.org/licenses/MIT). Contributors to this wiki agree to license their contributions to this wiki using the MIT license.
