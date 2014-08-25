@@ -16,12 +16,12 @@ In the Scala world, the [scalaz-stream library](https://github.com/scalaz/scalaz
 
 #### Functional reactive programming ####
 
-Streaming processing and incremental I/O might not seem to have much to do with UI programming, but the problems are related. [Functional Reactive Programming](http://en.wikipedia.org/wiki/Functional_reactive_programming) (FRP) originated in the mid 1990s with work done by [Conal Elliott](http://conal.net/) et al on two systems called TBAG and ActiveVRML (see Elliott's [list of publications](http://conal.net/papers/)), also see the later 1997 paper [Functional Reactive Animation](http://conal.net/papers/icfp97/) by Conal Elliott and Paul Hudak. The basic ideas developed there--that of representing interactivity and animations via discrete _and continuous_ functions of time--has very wide applicability. FRP is often put forward as a solution to the problem of describing interactive UIs in a functional way.
+Streaming processing and incremental I/O might not seem to have much to do with UI programming, but the problems have similarities. [Functional Reactive Programming](http://en.wikipedia.org/wiki/Functional_reactive_programming) (FRP) originated in the 1990s with work done by [Conal Elliott](http://conal.net/), Paul Hudak, and others (see Elliott's [list of publications](http://conal.net/papers/) and the 1997 paper [Functional Reactive Animation](http://conal.net/papers/icfp97/) by Elliott and Hudak). FRP is often put forward as a solution to the problem of describing interactive UIs in a functional way.
 
 The FRP research has developed somewhat in parallel to the various approaches to streaming I/O mentioned above. According to Elliott, [what uniquely identifies FRP is the use of _continuous time_](http://conal.net/blog/posts/why-program-with-continuous-time), and on providing a simple, precise _denotation_ for the data types and various combinators. An FRP library is based around two types of signals:
 
-* `Event[A]`: a discrete, time-varying sequence of `A` values, having a denotation of `List (Time, A)`.
 * `Behavior[A]`: a continuous, time-varying sequence of `A` values, having a denotation `Time => A`.
+* `Event[A]`: a discrete, time-varying sequence of `A` values, having a denotation of `List (Time, A)`.
 
 These types (and their denotations) are deliberately abstract, which means that implementations are free to expose different sets of primitive combinators, and implementations are free to use very different implementation strategies, depending on what primitives are exposed to users. See [the chapter notes for chapter 9](Chapter-9:-Parser-combinators) for more about this style of design. For instance, the algebra might include the following functions:
 
