@@ -7,7 +7,7 @@ __Contents__
 
 Monads were discovered as a way of embedding effectful code into a pure language in the early 1990s--see the 1992 Phillip Wadler paper [The essence of functional programming](http://homepages.inf.ed.ac.uk/wadler/papers/essence/essence.ps) and also [Imperative functional programming](http://homepages.inf.ed.ac.uk/wadler/papers/imperative/imperative.ps) by Simon Peyton Jones (one of the creators of Haskell) and Wadler.
 
-There are various ways of representing the `Free` data type we made use of here. The traditional forumulation would be in terms of just two constructors, `Return` and `Suspend`:
+There are various ways of representing the `Free` data type we made use of here. The traditional formulation would be in terms of just two constructors, `Return` and `Suspend`:
 
 ``` scala
 trait Free[F[_],A]
