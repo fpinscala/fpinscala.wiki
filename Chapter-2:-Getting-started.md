@@ -10,6 +10,18 @@ We assume in this chapter that you have the Scala compiler and interpreter alrea
 
 We also assume some familiarity with the [factorial function](http://en.wikipedia.org/wiki/Factorial) and we give only a brief explanation of the [Fibonacci sequence](http://en.wikipedia.org/wiki/Fibonacci_number).
 
+I'd suggest that when asking for the nth fibonacci number it should be based from 1, not 0 like the current solution. i.e.
+```
+def fib(n: Int): Int = {
+    @annotation.tailrec
+    def loop(n: Int, prev: Int, curr: Int): Int =
+      if (n <= 1) prev   //instead of n == 0. Really n at 0 should be undefined but I'm just returning 0 here...
+      else loop(n-1, curr, prev + curr)
+      
+    loop(n, 0, 1)
+  }
+```
+
 #### Lambda calculus ####
 
 The notions of first-class and higher-order functions are formalized by the [lambda calculus](http://en.wikipedia.org/wiki/Lambda_calculus).
