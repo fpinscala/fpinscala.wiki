@@ -45,3 +45,18 @@ Over time, the term "FRP" has been somewhat diluted, and the term is sometimes i
 ### FAQ
 
 Feel free to add questions (and answers) here relevant to the chapter.
+
+Considering that the book is now in final print, i'm not sure where the errata should be held but this page seems like a good place to start so, here goes ...
+
+Q1) At Chapter 15, Section 15.3.3 which is page 285 of the final print of the ebook, i am following the book diligently and noticed a typographical error and the code reads:
+```scala
+case class Await[A,O](
+req: Is[I]#f[A], recv: Either[Throwable,A] => Process[Is[I]#f,O]
+) extends Process[Is[I]#f,R]
+```
+which should read
+```scala
+case class Await[A,O](
+req: Is[I]#f[A], recv: Either[Throwable,A] => Process[Is[I]#f,O]
+) extends Process[Is[I]#f,O] <--- the type parameter should be O instead of R
+```
