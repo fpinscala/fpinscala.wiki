@@ -47,7 +47,7 @@ Together with an initial state `s` of type `S`. Here:
 As with Mealy machines, we could model the transition function and the output function as a single function:
 
 ``` scala
-type Moore[S, I, A](run: S => (I => S, A))
+type Moore[S, I, A] = S => (I => S, A)
 ```
 
 Since both the transition function `t` and the output function `g` take a value of type `S`, we can take that value as a single argument and from it determine the transition function of type `I => S` as well as the output value of type `A` at the same time.
