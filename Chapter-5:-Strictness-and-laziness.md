@@ -52,4 +52,14 @@ This technique is sometimes called "Tying the Knot". For more information see th
 
 However, be careful of creating such structures using the Scala standard library's `Stream`. They can be quite fragile.
 
+#### Stream.apply
+
+Be careful using Stream.apply, both in the standard library and in the exercises: they are constructed using _repeated parameters_, which are always strict. This means that e.g.
+```scala
+Stream({println("One"); 1}, {println("Two"); 2}, {println("Three"); 3})
+``` 
+will immediately print One, Two, Three. Although the Stream will be constructed lazily, the contents have already been evaluated. 
+
+For truly lazily constructed Streams you can always resort to #:: (which still evaluates the head value strictly!) or nested cons(..,cons(..,..)) operators in the exercises. 
+
 ### FAQ
