@@ -109,7 +109,7 @@ An ADT is introduced with the keyword `data`, followed by the name of the type, 
 
 Rather than having `Nil` 'extend' `List[Nothing]`, Haskell has proper _universally quantified types_. The type of the value `Nil` is `forall a . List a`, which means that we can treat `Nil` as a `List Int`, a `List String`, and so on, for any choice of `a`.
 
-_Note:_ Haskell also includes a feature called generalized algebraic data types (GADTs), which have a slightly different syntax. GADTs are quite powerful and come up a lot when designing embedded domain specific languages. See the Haskell Wikibook for more information. 
+_Note:_ Haskell also includes a feature called generalized algebraic data types (GADTs), which have a slightly different syntax. GADTs are quite powerful and come up a lot when designing embedded domain specific languages. See the [Haskell Wikibook](http://en.wikibooks.org/wiki/Haskell/GADT) for more information. 
 
 As mentioned above, data constructors in Haskell are lazy by default. We could use the `List` data type above to construct an infinite sequence, much like we did for `Stream` in chapter 5.
 
