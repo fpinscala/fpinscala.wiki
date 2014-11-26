@@ -196,7 +196,7 @@ f x = g x -- eta reduction
 f = g -- another eta reduction
 ```
 
-The [Haskell Wikibook](http://www.haskell.org/haskellwiki/Eta_conversion) has a nice further explanation. 
+The [Haskell Wiki](http://www.haskell.org/haskellwiki/Eta_conversion) has a nice further explanation. 
 
 Generally, function parameters are ordered to maximize the usefulness of left-to-right partial application, which is usually the _opposite_ order of typical OO. 
 
