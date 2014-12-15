@@ -17,3 +17,20 @@ def nonNegativeLessThan(n: Int): Rand[Int] = { rng =>
 ```
 
 _Pg 74_: Figure contains a typo, "strean elements" instead of "stream elements"
+
+_Pg 150_: Listing 9.1 has a gratuitous nonstrict function argument in the definition of `|` in `ParserOps`. The definition should be:
+
+```Scala
+case class ParserOps[A](p: Parser[A]) {
+  def |[B>:A](p2: Parser[B]): Parser[B] = self.or(p,p2) 
+  def or[B>:A](p2: Parser[B]): Parser[B] = self.or(p,p2)
+}
+```
+
+_Pg 150_: Examples given for `listOfN` are incorrect. Should be:
+
+```Scala
+run(listOfN(3, "ab" | "cad"))("ababcad") == Right(List("ab","ab","cad"))
+run(listOfN(3, "ab" | "cad"))("cadabab") == Right(List("cad","ab","ab"))
+run(listOfN(3, "ab" | "cad"))("ababab") == Right(List("ab","ab","ab"))
+```
