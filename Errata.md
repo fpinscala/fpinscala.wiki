@@ -75,3 +75,14 @@ case class Await[A,O](
 req: Is[I]#f[A], recv: Either[Throwable,A] => Process[Is[I]#f,O]
 ) extends Process[Is[I]#f,O] // the type parameter should be O instead of R
 ```
+
+_Pg 262_: List 14.3 `STArray.apply` has a typo, should be:
+
+```Scala
+object STArray {
+  def apply[S,A:Manifest](sz: Int, v: A): ST[S, STArray[S,A]] =
+    ST(new STArray[S,A] {
+      lazy val value = Array.fill(sz)(v)
+    })
+}
+```
