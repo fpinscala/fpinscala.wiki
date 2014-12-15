@@ -35,6 +35,12 @@ run(listOfN(3, "ab" | "cad"))("cadabab") == Right(List("cad","ab","ab"))
 run(listOfN(3, "ab" | "cad"))("ababab") == Right(List("ab","ab","ab"))
 ```
 
+_Pg 187_: Definition of signature for `map` on `Option` has incorrect return type, should be:
+
+```Scala
+def map[A,B](oa: Option[A])(f: A => B): Option[B]
+```
+
 _Pg 238_: Definition of `printLine` has a typo, an extra `Return` constructor, should be:
 
 ```Scala
