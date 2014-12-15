@@ -34,3 +34,27 @@ run(listOfN(3, "ab" | "cad"))("ababcad") == Right(List("ab","ab","cad"))
 run(listOfN(3, "ab" | "cad"))("cadabab") == Right(List("cad","ab","ab"))
 run(listOfN(3, "ab" | "cad"))("ababab") == Right(List("ab","ab","ab"))
 ```
+
+_Pg 238_: Definition of `printLine` has a typo, an extra `Return` constructor, should be:
+
+```Scala
+def printLine(s: String): IO[Unit] = Suspend(() => println(s))
+```
+
+_Pg 240_: REPL session has a typo, should be:
+
+```Scala
+val g = List.fill(100000)(f).foldLeft(f) {
+  (a, b) => x => Suspend(() => ()).flatMap { _ => a(x).flatMap(b)}
+}
+```
+
+We could write a little helper function to make this nicer: 
+
+```Scala
+def suspend[A](a: => IO[A]) = Suspend(() => ()).flatMap { _ => a }
+
+val g = List.fill(100000)(f).foldLeft(f) {
+  (a, b) => x => suspend { a(x).flatMap(b) }
+}
+```
