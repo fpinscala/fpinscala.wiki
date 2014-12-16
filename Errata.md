@@ -1,4 +1,4 @@
-This page lists post-publication errata for the first published version of the book. Please submit new errata as [GitHub issues](https://github.com/fpinscala/fpinscala/issues). We will periodically process these issues and keep this page up to date with all known errata.
+This page lists post-publication errata for the first published version of the book. If errata require code changes in this repo, please submit a [GitHub issue](https://github.com/fpinscala/fpinscala/issues). Otherwise, feel free to update this page directly. We will periodically process any issues submitted and keep this page up to date with all known errata.
 
 _Pg xviii in About this Book_: URL is incorrectly listed as https://github.com/fpinscala/fpinscla (note missing 'a'), should be https://github.com/fpinscala/fpinscala
 
