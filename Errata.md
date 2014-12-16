@@ -35,6 +35,12 @@ run(listOfN(3, "ab" | "cad"))("cadabab") == Right(List("cad","ab","ab"))
 run(listOfN(3, "ab" | "cad"))("ababab") == Right(List("ab","ab","ab"))
 ```
 
+_Pg 184_: Exercise 10.13 incorrectly defines `Leaf` as a `case object`. It should be `case class`:
+
+```Scala
+case class Leaf[A](value: A) extends Tree[A]
+```
+
 _Pg 187_: Definition of signature for `map` on `Option` has incorrect return type, should be:
 
 ```Scala
