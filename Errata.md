@@ -1,4 +1,4 @@
-Official list of errata:
+This page lists errata for the first published version of the book.
 
 _Pg xviii in About this Book_: URL is incorrectly listed as https://github.com/fpinscala/fpinscla (note missing 'a'), should be https://github.com/fpinscala/fpinscala
 
