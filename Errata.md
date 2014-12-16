@@ -55,7 +55,7 @@ val g = List.fill(100000)(f).foldLeft(f) {
 }
 ```
 
-We could write a little helper function to make this nicer: 
+Note: we could write a little helper function to make this nicer: 
 
 ```Scala
 def suspend[A](a: => IO[A]) = Suspend(() => ()).flatMap { _ => a }
@@ -64,6 +64,7 @@ val g = List.fill(100000)(f).foldLeft(f) {
   (a, b) => x => suspend { a(x).flatMap(b) }
 }
 ```
+
 _Pg 241_: `TrailRec` should be `TailRec` at the top of the page.
 
 _Pg 285_: Code snippet has an incorrectly named type parameter, currently reads:
@@ -71,7 +72,7 @@ _Pg 285_: Code snippet has an incorrectly named type parameter, currently reads:
 ```Scala
 case class Await[A,O](
 req: Is[I]#f[A], recv: Either[Throwable,A] => Process[Is[I]#f,O]
-) extends Process[Is[I]#f,R]
+) extends Process[Is[I]#f,R] // `R` should be `O`
 ```
 
 Should read:
@@ -79,7 +80,7 @@ Should read:
 ```Scala
 case class Await[A,O](
 req: Is[I]#f[A], recv: Either[Throwable,A] => Process[Is[I]#f,O]
-) extends Process[Is[I]#f,O] // the type parameter should be O instead of R
+) extends Process[Is[I]#f,O]
 ```
 
 _Pg 262_: List 14.3 `STArray.apply` has a typo, should be:
