@@ -2,6 +2,8 @@ This page lists post-publication errata for the first published version of the b
 
 _Pg xviii in About this Book_: URL is incorrectly listed as https://github.com/fpinscala/fpinscla (note missing 'a'), should be https://github.com/fpinscala/fpinscala
 
+_Pg 55_: `employeesByName.get("Joe")` should be `lookupByName("Joe")` at the top of the page.
+
 _Pg 82_: `Int.MaxValue` is incorrectly capitalized as `Int.maxValue` in the exercise prompt for `6.1`
 
 _Pg 86_: Definition of `nonNegativeLessThan` at bottom of page incorrectly reuses `rng` variable for recursive call. Definition should be: 
