@@ -2,6 +2,8 @@ This page lists post-publication errata for the first published version of the b
 
 _Pg xviii in About this Book_: URL is incorrectly listed as https://github.com/fpinscala/fpinscla (note missing 'a'), should be https://github.com/fpinscala/fpinscala
 
+_Pg 7_: In `throw new Exception`, `Exception should not be bolded`, in the code listing at the top of the page.
+
 _Pg 10_: URL in footnote is incorrectly listed as https://github.com/pchiusano/fpinscala, should be https://github.com/fpinscala/fpinscala
 
 _Pg 55_: `employeesByName.get("Joe")` should be `lookupByName("Joe")` at the top of the page.
