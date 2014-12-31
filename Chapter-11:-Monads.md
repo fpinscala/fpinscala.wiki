@@ -202,9 +202,9 @@ It _is_ a `List`-algebra because `fold(List(x)) == x` (that is, putting somethin
 
 This is a sense in which "`List` is the monad for monoids."
 
-We can find the EM category for `Option` (thanks, Edward Kmett) easily. Every `Option`-algebra of type `Option[A] => A` is given by some value `a` of type `A` and is implemented by `_.getOrElse(a)`. So an object in the EM category for `Option` is a Scala type `A` together with a distinguished value `a:A`. An arrow in this category takes that value `a:A` to another value `b:B`. So it's a function `f: A => B` that satisfies `o.map(f).getOrElse(b) == f(o.getOrElse(a))` for all `o: Option[A]`. That is, it's just a function that returns `b` when given `a`. In other words, `Option` is the monad for _pointed sets_.
+We can find the EM category for `Option` (thanks, Edward Kmett) easily. Every `Option`-algebra of type `Option[A] => A` is given by some value `a` of type `A` and is implemented by `_.getOrElse(a)`. So an object in the EM category for `Option` is a Scala type `A` together with a distinguished value `a:A`. An arrow in this category takes that value `a:A` to another value `b:B`. So it's a function `f: A => B` that satisfies `o.map(f).getOrElse(b) == f(o.getOrElse(a))` for all `o: Option[A]`. That is, it's just a function that returns `b` when given `a`. In other words, `Option` is the monad for [_pointed sets_](http://en.wikipedia.org/wiki/Pointed_set).
 
-The EM category for the `Reader[R,_]` or `R => _` monad is the category with objects that are each given by a value `r:R`, implemented by `_(r)`.
+The EM category for the `Reader[R,_]` or `R => _` monad is the category with objects that are each given by a value `r:R`, implemented by `_(r)`. So it is the category of [indexed families](http://en.wikipedia.org/wiki/Indexed_family).
 
 The monad whose EM category is just the category of Scala types is `Id` (the identity monad).
 
@@ -310,4 +310,3 @@ Other useful comonads include [Rose Trees](http://docs.typelevel.org/api/scalaz/
 ### FAQ
 
 Feel free to add your questions here.
-
