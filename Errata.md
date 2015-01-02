@@ -105,3 +105,5 @@ object STArray {
     })
 }
 ```
+
+_Pg 275_: `Await` in the definition of `loop` is incorrect. Should be `await`.
