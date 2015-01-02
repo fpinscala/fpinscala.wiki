@@ -60,6 +60,6 @@ Stream({println("One"); 1}, {println("Two"); 2}, {println("Three"); 3})
 ``` 
 will immediately print One, Two, Three. Although the Stream will be constructed lazily, the contents have already been evaluated. 
 
-For truly lazily constructed Streams you can always resort to #:: (which still evaluates the head value strictly!) or nested cons(..,cons(..,..)) operators in the exercises. 
+For truly lazily constructed Streams you can always resort to `#::` (which still evaluates the head value strictly!) or nested cons(..,cons(..,..)) operators in the exercises. 
 
 ### FAQ
