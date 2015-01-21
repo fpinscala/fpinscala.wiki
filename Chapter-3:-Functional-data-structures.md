@@ -62,3 +62,5 @@ Abstract Data Types](http://www.cs.utexas.edu/users/wcook/papers/OOPvsADT/CookOO
 
 
 ### FAQ
+
+¿Why do you declare Nil as a case object instead of a case class within the definition of our functional sealed trait List?
