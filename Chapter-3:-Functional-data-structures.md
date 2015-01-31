@@ -63,4 +63,21 @@ Abstract Data Types](http://www.cs.utexas.edu/users/wcook/papers/OOPvsADT/CookOO
 
 ### FAQ
 
-¿Why do you declare Nil as a case object instead of a case class within the definition of our functional sealed trait List?
+Why do you declare `Nil` as a `case object` instead of a `case class` within the definition of our functional `sealed trait List`?
+
+`case object` is more appropriate because `Nil` is a singleton. We can still use pattern matching in this case. However, there won't be a companion object with `apply`, `unapply`, etc. `case class Nil` will actually cause an error because case classes require an explicit parameter list:
+
+```
+<scala> case class Nil
+<console>:1: error: case classes without a parameter list are not allowed;
+use either case objects or case classes with an explicit `()' as a parameter list.
+case class Nil
+              ^
+```
+
+My guess is that something like the following could cause quite a few problems later down the road:
+
+```
+scala> case class Nil()
+defined class Nil
+```
