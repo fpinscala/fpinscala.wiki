@@ -4,6 +4,8 @@ This guide is a community-built and maintained resource for readers of [the book
 
 This is a wiki, so no need to ask for permission to edit, create, or rearrange content. But check out the template used by some of the existing chapter pages before contributing, and try to follow that in any pages or content you create.
 
+A bound paperback booklet of this content (snapshot as of March 6th, 2015) is available from [Amazon CreateSpace](https://www.createspace.com/5325404).
+
 __About the chapter notes:__
 
 Chapter notes provide historical context, links to further reading, and additional discussion or connections to help tie the material we've covered in this book to the larger practice and research of the FP community. If you're interested, we encourage you to do some Wikipedia surfing and further exploration using some of the content covered here as a branching-off point.
