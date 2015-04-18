@@ -55,6 +55,16 @@ _Pg 187_: Definition of signature for `map` on `Option` has incorrect return typ
 def map[A,B](oa: Option[A])(f: A => B): Option[B]
 ```
 
+_Pg 235_: The `lazy val t` declaration in the definition of `forever` shadows itself on recursive invocation. It should be:
+
+```scala
+def forever[A,B](a: F[A]): F[B] = {
+  lazy val t: F[B] = go(a)
+  def go(a: F[A]) = a flatMap (_ => t)
+  t
+}
+```
+
 _Pg 238_: Definition of `printLine` has a typo, an extra `Return` constructor, should be:
 
 ```Scala
