@@ -59,8 +59,7 @@ _Pg 235_: The `lazy val t` declaration in the definition of `forever` shadows it
 
 ```scala
 def forever[A,B](a: F[A]): F[B] = {
-  lazy val t: F[B] = go(a)
-  def go(a: F[A]) = a flatMap (_ => t)
+  lazy val t: F[B] = a flatMap (_ => t)
   t
 }
 ```
