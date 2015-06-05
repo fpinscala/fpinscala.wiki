@@ -145,6 +145,12 @@ For further reading on traversable functors, see:
   * Identity law: `sequence[Id,A](xs)` = `xs`. That is, traversing in the identity applicative (`type Id[X] = X`) has no effect.
   * Fusion law: `sequence[({type f[x] = F[G[x]]})#f, A](xs)` = `map(sequence[F,G[A]](xs))(sequence[G,A])`. That is, traversal in `F[_]` followed by traversal in `G[_]` can be fused into one traversal in the composite applicative `F[G[_]]`.
 
+##### Composing traversable monads
+
+The book contains an exercise to combine two monads into a composite one when one of them has a `Traverse` instance. While the types always allow this, the result fails to meet the monad laws unless the traversable monad is also a _commutative monad_. See the [Wikipedia article on the "distributive law between monads"](http://en.wikipedia.org/wiki/Distributive_law_between_monads) and [a more in-depth article on n-lab](http://ncatlab.org/nlab/show/distributive+law).
+
+
+
 #### Monad transformers
 
 A _monad transformer_ is a data type that composes a particular monad with any other monad, giving us a composite monad that shares the behavior of both.
@@ -164,5 +170,4 @@ For example, [`OptionT`](http://docs.typelevel.org/api/scalaz/stable/7.1.0-M3/do
 * Brent Yorgey's [Typeclassopedia](http://www.haskell.org/haskellwiki/Typeclassopedia) is a great resource on `Monad`, `Applicative`, `Traverse` and other type classes.
 
 ### FAQ
-
 
