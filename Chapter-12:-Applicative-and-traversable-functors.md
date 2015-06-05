@@ -147,7 +147,9 @@ For further reading on traversable functors, see:
 
 ##### Composing traversable monads
 
-The book contains an exercise to combine two monads into a composite one when one of them has a `Traverse` instance. While the types always allow this, the result fails to meet the monad laws unless the traversable monad is also a _commutative monad_. See the [Wikipedia article on the "distributive law between monads"](http://en.wikipedia.org/wiki/Distributive_law_between_monads) and [a more in-depth article on n-lab](http://ncatlab.org/nlab/show/distributive+law).
+The book contains an exercise to combine two monads into a composite one when one of them has a `Traverse` instance. While the types always allow this, the result fails to meet the monad laws unless the traversable monad is also a [_commutative monad_](https://wiki.haskell.org/Monad#Commutative_monads). Two examples of commutative monads are `Reader` and `Option`. Two examples of monads that are _not_ commutative are `List` and `State`.
+
+See the [Wikipedia article on the "distributive law between monads"](http://en.wikipedia.org/wiki/Distributive_law_between_monads) and [a more in-depth article on n-lab](http://ncatlab.org/nlab/show/distributive+law).
 
 
 
@@ -170,4 +172,3 @@ For example, [`OptionT`](http://docs.typelevel.org/api/scalaz/stable/7.1.0-M3/do
 * Brent Yorgey's [Typeclassopedia](http://www.haskell.org/haskellwiki/Typeclassopedia) is a great resource on `Monad`, `Applicative`, `Traverse` and other type classes.
 
 ### FAQ
-
