@@ -58,6 +58,22 @@ _Pg 187_: Definition of signature for `map` on `Option` has incorrect return typ
 def map[A,B](oa: Option[A])(f: A => B): Option[B]
 ```
 
+_Pg 214_: `catch` block is missing a `case`. Was:
+
+```Scala
+} catch {
+  Failure("Birthdate must be in the form yyyy-MM-dd")
+}
+```
+
+Should be:
+
+```scala
+} catch {
+  case (e: Exception) => Failure("Birthdate must be in the form yyyy-MM-dd")
+}
+```
+
 _Pg 235_: The `lazy val t` declaration in the definition of `forever` shadows itself on recursive invocation. It should be:
 
 ```scala
