@@ -109,6 +109,19 @@ val g = List.fill(100000)(f).foldLeft(f) {
 
 _Pg 241_: `TrailRec` should be `TailRec` at the top of the page.
 
+_Pg 262_: List 14.3 `STArray.apply` has a typo, should be:
+
+```Scala
+object STArray {
+  def apply[S,A:Manifest](sz: Int, v: A): ST[S, STArray[S,A]] =
+    ST(new STArray[S,A] {
+      lazy val value = Array.fill(sz)(v)
+    })
+}
+```
+
+_Pg 275_: `Await` in the definition of `loop` is incorrect. Should be `await`.
+
 _Pg 285_: Code snippet has an incorrectly named type parameter, currently reads:
 
 ```Scala
@@ -124,16 +137,3 @@ case class Await[A,O](
 req: Is[I]#f[A], recv: Either[Throwable,A] => Process[Is[I]#f,O]
 ) extends Process[Is[I]#f,O]
 ```
-
-_Pg 262_: List 14.3 `STArray.apply` has a typo, should be:
-
-```Scala
-object STArray {
-  def apply[S,A:Manifest](sz: Int, v: A): ST[S, STArray[S,A]] =
-    ST(new STArray[S,A] {
-      lazy val value = Array.fill(sz)(v)
-    })
-}
-```
-
-_Pg 275_: `Await` in the definition of `loop` is incorrect. Should be `await`.
