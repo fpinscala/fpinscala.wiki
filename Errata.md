@@ -45,6 +45,13 @@ run(listOfN(3, "ab" | "cad"))("ababcad") == Right(List("ab","ab","cad"))
 run(listOfN(3, "ab" | "cad"))("cadabab") == Right(List("cad","ab","ab"))
 run(listOfN(3, "ab" | "cad"))("ababab") == Right(List("ab","ab","ab"))
 ```
+_Pg 178_: 
+Fold signatures are missing `A` type parameter (compare to `foldMap` signature). Should be:
+
+```Scala
+def foldRight[A, B](z: B)(f: (A, B) => B): B
+def foldLeft[A, B](z: B)(f: (B, A) => B): B
+```
 
 _Pg 184_: Exercise 10.13 incorrectly defines `Leaf` as a `case object`. It should be `case class`:
 
