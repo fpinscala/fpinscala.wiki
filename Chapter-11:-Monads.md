@@ -155,7 +155,7 @@ The meaning of `map` in `Reader` is function composition:
 
 ``` scala
 def map[R,A,B](f: A => B): Reader[R, A] => Reader[R, B] =
-  Reader(r => f compose r.run)
+  r => Reader(f compose r.run)
 ```
 
 The meaning of `join` is to pass the same argument as both parameters to a binary function:
