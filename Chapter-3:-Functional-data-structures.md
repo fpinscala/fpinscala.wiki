@@ -65,7 +65,7 @@ Abstract Data Types](http://www.cs.utexas.edu/users/wcook/papers/OOPvsADT/CookOO
 
 Why do you declare `Nil` as a `case object` instead of a `case class` within the definition of our functional `sealed trait List`?
 
-`case object` is more appropriate because `Nil` is a singleton. We can still use pattern matching in this case. However, there won't be a companion object with `apply`, `unapply`, etc. `case class Nil` will actually cause an error because case classes require an explicit parameter list:
+`case object` is more appropriate because there only ever needs to exist one empty list: `Nil`. `case class Nil` will actually cause an error because case classes require an explicit parameter list:
 
 ```
 <scala> case class Nil
@@ -75,7 +75,7 @@ case class Nil
               ^
 ```
 
-An alternate, invariant formation of `List` using case classes:
+Below is an alternate, invariant formation of `List`. `case class` is actually required here because `Nil` takes a type parameter (so there is now one empty list `Nil[A]` for each type `A`):
 
 ```
 sealed trait List[A]
