@@ -20,7 +20,7 @@ A program that hangs (by running in an infinite loop) or crashes (by throwing an
 
 #### Total languages ####
 
-Some programming languages are [total languages](http://en.wikipedia.org/wiki/Total_functional_programming), and do not provide facilities for unbounded recursion like Scala does. A program in such a language _provably terminates_, and there are no bottoms. The price of this is that such languages are not Turing complete, since there exist in theory some programs that they cannot express, although the capabilities of total languages like [Agda](http://en.wikipedia.org/wiki/Agda_(programming_language)), [Coq](http://coq.inria.fr/), and [Idris](http://www.idris-lang.org/) are suggesting to us that Turing completeness may not be necessary for a large majority of useful programs. Also see the paper [Total Functional Programming](http://www.jucs.org/jucs_10_7/total_functional_programming/jucs_10_07_0751_0768_turner.pdf).
+Some programming languages are [total languages](http://en.wikipedia.org/wiki/Total_functional_programming), and do not provide facilities for unbounded recursion like Scala does. A program in such a language _provably terminates_, and there are no bottoms. The price of this is that there exist (in theory) some programs that these languages cannot express, although the capabilities of total languages like [Agda](http://en.wikipedia.org/wiki/Agda_(programming_language)), [Coq](http://coq.inria.fr/), and [Idris](http://www.idris-lang.org/) suggest that such programs are nonsensical anyway. Also see the paper [Total Functional Programming](http://www.jucs.org/jucs_10_7/total_functional_programming/jucs_10_07_0751_0768_turner.pdf).
 
 #### Covariance and contravariance ####
 
