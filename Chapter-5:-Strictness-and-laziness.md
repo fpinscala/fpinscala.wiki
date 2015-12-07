@@ -21,7 +21,7 @@ def pairIf[A](b: Boolean, x: => A) = {
 
 This function will evaluate `x` only once, or never if the boolean `b` is `false`. If we said `(x, x)` instead of `(y, y)`, it would evaluate `x` twice.
 
-The chapter explains that when an expression does not terminate, it is said to evaluate to _bottom_.  At first glance this is counter intuitive because there is a natural tendency to think of infinity as having _no_ bottom.  But the bottom to which the chapter refers is actually the [bottom type](http://en.wikipedia.org/wiki/Bottom_type). See Haskell's definition of [bottom](http://www.haskell.org/haskellwiki/Bottom) for a more thorough description. Scala refers to it as [Nothing](http://www.scala-lang.org/api/current/#scala.runtime.Nothing$), which is at the _bottom_ of the inheritance hierarchy.
+The chapter explains that when an expression does not terminate, it is said to evaluate to _bottom_.  At first glance this is counterintuitive because there is a natural tendency to think of infinity as having _no_ bottom.  But the bottom to which the chapter refers is actually the [bottom type](http://en.wikipedia.org/wiki/Bottom_type). See Haskell's definition of [bottom](http://www.haskell.org/haskellwiki/Bottom) for a more thorough description. Scala refers to it as [Nothing](http://www.scala-lang.org/api/current/#scala.runtime.Nothing$), which is at the _bottom_ of the inheritance hierarchy.
 
 #### Corecursion and codata
 
