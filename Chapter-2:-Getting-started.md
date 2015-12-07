@@ -32,7 +32,7 @@ For more on parametric polymorphism, see [the Wikipedia article.](http://en.wiki
 
 #### Parametricity ####
 
-When we can "follow the type" of a function to derive the only possible implementation, we say that the definition is _given by parametricity_. See [the Wikipedia article on parametricity](http://en.wikipedia.org/wiki/Parametricity), and Philip Wadler's paper [Theorems for free!](http://homepages.inf.ed.ac.uk/wadler/topics/parametricity.html)
+When we can "follow the type" of a function to derive the only possible implementation, we say that the definition is _given by parametricity_. See [the Wikipedia article on parametricity](http://en.wikipedia.org/wiki/Parametricity), and Philip Wadler's excellent paper [Theorems for free!](http://homepages.inf.ed.ac.uk/wadler/topics/parametricity.html)
 
 #### Curry ####
 
