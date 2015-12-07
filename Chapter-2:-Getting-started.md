@@ -10,7 +10,7 @@ We assume in this chapter that you have the Scala compiler and interpreter alrea
 
 We also assume some familiarity with the [factorial function](http://en.wikipedia.org/wiki/Factorial) and we give only a brief explanation of the [Fibonacci sequence](http://en.wikipedia.org/wiki/Fibonacci_number).
 
-I'd suggest that when asking for the nth fibonacci number it should be based from 1, not 0 like the current solution. i.e.
+A reader has suggested that when asking for the nth fibonacci number it should be based from 1, not 0 like the current solution. i.e.
 ```
 def fib(n: Int): Int = {
     @annotation.tailrec
