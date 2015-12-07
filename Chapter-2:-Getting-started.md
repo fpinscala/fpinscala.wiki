@@ -51,7 +51,7 @@ They are still optimized, but the compiler won't warn you if it can't do the tai
 See the [Scaladoc for the Annotation class](http://www.scala-lang.org/api/current/index.html#scala.annotation.Annotation), and expand the "known subclasses" section. 
 
 ##### Is the common style to define loops using local functions, rather than (private) standalone functions? 
-Yes, this is much more common. There's no need to pollute the namespace with helper functions you aren't expecting to be called by anyone. 
+Yes, this is much more common. There's no need to pollute the namespace with helper functions you don't expect anyone to call. 
 
 ##### Is `a || go(x)` considered a tail call? What about `a && go(x)`?
 Yes
