@@ -75,9 +75,10 @@ case class Nil
               ^
 ```
 
-My guess is that something like the following could cause quite a few problems later down the road:
+An alternate, invariant formation of `List` using case classes:
 
 ```
-scala> case class Nil()
-defined class Nil
+sealed trait List[A]
+case class Nil[A]() extends List[A]
+case class Cons[A](head: A, tail: List[A]) extends List[A]
 ```
