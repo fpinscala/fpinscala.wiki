@@ -1,6 +1,6 @@
 __Contents__
 * [Notes](#notes): Chapter notes and links to further reading related to the content in this chapter
-* [Tests](#tests): Basic assert-based tests are available for functions sum, product and append, as well as for the functions to be written for exercises 3.2 through to 3.10 
+* [Tests](#tests): Basic assert-based tests are available for functions sum, product and append, as well as for the functions developed in exercises 3.2 through to 3.10 
 * [FAQ](#faq): Questions related to the chapter content. Feel free to add questions and/or answers here related to the chapter.
 
 ### Notes
@@ -63,9 +63,7 @@ Abstract Data Types](http://www.cs.utexas.edu/users/wcook/papers/OOPvsADT/CookOO
 
 ### Tests
 
-### Basic assert-based tests ####
-
-These are available for sum, product and append, as well as for the functions that the reader is invited to write for exercises 3.2 through to 3.10.
+Basic assert-based tests are available for sum, product and append, as well as for functions the reader is invited to write in exercises 3.2 through to 3.10.
 
 The tests can be found here: https://github.com/philipschwarz/fpinscala/blob/master/exercises/src/main/scala/fpinscala/datastructures/List.scala#L69) 
 
