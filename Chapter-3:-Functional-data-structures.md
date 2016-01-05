@@ -26,9 +26,11 @@ java.lang.AssertionError: assertion failed: length of single-element list is one
 
 If you run a test method before implementing the function that it tests, e.g. foldLeft, then you'll get output of the following form: 
 
+<
 scala> fpinscala.datastructures.List.test_foldLeft
 java.lang.RuntimeException: todo
 ...
+>
 
 Also provided is a main test method that calls all the subordinate test methods.
 
