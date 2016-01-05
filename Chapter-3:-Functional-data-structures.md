@@ -31,7 +31,7 @@ If you run a test method before implementing the function that it tests, e.g. fo
 `java.lang.RuntimeException: todo`
 `...`
 
-Also provided is a main test method that calls all the subordinate test methods.
+Also provided is a main test method, called test, that calls all the subordinate test methods.
 
 #### Linked lists ####
 
