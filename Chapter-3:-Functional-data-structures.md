@@ -63,7 +63,7 @@ Abstract Data Types](http://www.cs.utexas.edu/users/wcook/papers/OOPvsADT/CookOO
 
 ### Tests
 
-### Basic assert-based tests
+### Basic assert-based tests ####
 
 These are available for sum, product and append, as well as for the functions that the reader is invited to write for exercises 3.2 through to 3.10.
 
