@@ -1,6 +1,6 @@
 __Contents__
 * [Notes](#notes): Chapter notes and links to further reading related to the content in this chapter
-* [Tests](#tests): Some assert-based tests are provided for sum, product and append, as well as for the functions to be written for exercises 3.2 through to 3.10 
+* [Tests](#tests): Some assert-based tests are provided for functions sum, product and append, as well as for the functions to be written for exercises 3.2 through to 3.10 
 * [FAQ](#faq): Questions related to the chapter content. Feel free to add questions and/or answers here related to the chapter.
 
 ### Notes
