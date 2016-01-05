@@ -1,37 +1,11 @@
 __Contents__
 * [Notes](#notes): Chapter notes and links to further reading related to the content in this chapter
-* [Tests](#tests): Some assert-based tests are provided for functions sum, product and append, as well as for the functions to be written for exercises 3.2 through to 3.10 
+* [Tests](#tests): Basic assert-based tests are available for functions sum, product and append, as well as for the functions to be written for exercises 3.2 through to 3.10 
 * [FAQ](#faq): Questions related to the chapter content. Feel free to add questions and/or answers here related to the chapter.
 
 ### Notes
 
 The Wikipedia article on [algebraic data types](http://en.wikipedia.org/wiki/Algebraic_data_type) has further discussion about the theory behind ADTs.
-
-### Tests
-
-Some assert-based tests are provided for sum, product and append, as well as for the functions that the reader is invited to write for exercises 3.2 through to 3.10.
-
-The tests are written using assertions and can be found at the bottom of https://github.com/fpinscala/fpinscala/blob/master/exercises/src/main/scala/fpinscala/datastructures/List.scala) 
-
-There is a test for each function written in the exercises. The test for function x is test_x. E.g. the test for function foldRight is test_foldRight.
-
-To run a test, e.g. test_foldRight, just run test method fpinscala.datastructures.List.test_foldRight (e.g. in the IntelliJ IDEA Scala Console, evaluate fpinscala.datastructures.List.test_foldRight).
-
-If a tests is successful, then no output is produced. 
-
-If any one of the test's assertions fails, then the message associated with the first such failing assertion is output. e.g. 
-
-`scala> fpinscala.datastructures.List.test_length`
-`java.lang.AssertionError: assertion failed: length of single-element list is one`
-`...`
-
-If you run a test method before implementing the function that it tests, e.g. foldLeft, then you'll get output of the following form: 
-
-`scala> fpinscala.datastructures.List.test_foldLeft`
-`java.lang.RuntimeException: todo`
-`...`
-
-Also provided is a main test method, called test, that calls all the subordinate test methods.
 
 #### Linked lists ####
 
@@ -87,6 +61,31 @@ See the [Scala Language Specification](http://www.scala-lang.org/docu/files/Scal
 * [Object-Oriented Programming Versus
 Abstract Data Types](http://www.cs.utexas.edu/users/wcook/papers/OOPvsADT/CookOOPvsADT90.pdf)
 
+### Tests
+
+Basic assert-based tests are available for sum, product and append, as well as for the functions that the reader is invited to write for exercises 3.2 through to 3.10.
+
+The tests can be found at the bottom of https://github.com/philipschwarz/fpinscala/blob/master/exercises/src/main/scala/fpinscala/datastructures/List.scala) 
+
+There is a test for each function written in the exercises. The test for function x is test_x. E.g. the test for function foldRight is test_foldRight.
+
+To run a test, e.g. test_foldRight, just run test method fpinscala.datastructures.List.test_foldRight (e.g. in the IntelliJ IDEA Scala Console, evaluate fpinscala.datastructures.List.test_foldRight).
+
+If a tests is successful, then no output is produced. 
+
+If any one of the test's assertions fails, then the message associated with the first such failing assertion is output. e.g. 
+
+`scala> fpinscala.datastructures.List.test_length`
+`java.lang.AssertionError: assertion failed: length of single-element list is one`
+`...`
+
+If you run a test method before implementing the function that it tests, e.g. foldLeft, then you'll get output of the following form: 
+
+`scala> fpinscala.datastructures.List.test_foldLeft`
+`java.lang.RuntimeException: todo`
+`...`
+
+Also provided is a main test method, called test, that calls all the subordinate test methods.
 
 ### FAQ
 
