@@ -50,7 +50,7 @@ res0: Boolean = true
 
 This technique is sometimes called "Tying the Knot". For more information see the [Haskell.org article](http://www.haskell.org/haskellwiki/Tying_the_Knot).
 
-However, be careful of creating such structures using the Scala standard library's `Stream`. They can be quite fragile. The reason is that `scala.Stream` is is strict in the head element and it will also [memoize](http://en.wikipedia.org/wiki/Memoization) the computed contents, which can lead to memory leaks.
+However, be careful of creating such structures using the Scala standard library's `Stream`. They can be quite fragile. The reason is that `scala.Stream` is strict in the head element and it will also [memoize](http://en.wikipedia.org/wiki/Memoization) the computed contents, which can lead to memory leaks.
 
 #### Stream.apply
 
