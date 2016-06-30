@@ -87,7 +87,7 @@ Lenses are handy to use with the `State` data type. Given a `State[S,A]`. If we'
 
 ```scala
 def getS[S,A](l: Lens[S, A]): State[S,A] = State(s => (l.get(s), s))
-def setS[S,A](l: Lens[S, A], a: A): State[S,Unit] = State(s => (l.set(s, a), ()))
+def setS[S,A](l: Lens[S, A], a: A): State[S,Unit] = State(s => ((), l.set(s, a)))
 ```
 
 We cannot, however, turn a `State` action into a `Lens`, for the same reason that we cannot convert a Moore machine into a Mealy machine.
