@@ -45,6 +45,13 @@ run(listOfN(3, "ab" | "cad"))("ababcad") == Right(List("ab","ab","cad"))
 run(listOfN(3, "ab" | "cad"))("cadabab") == Right(List("cad","ab","ab"))
 run(listOfN(3, "ab" | "cad"))("ababab") == Right(List("ab","ab","ab"))
 ```
+
+_Pg 158_: Signature given for `jsonParser` is incorrect. Should be:
+
+```Scala
+def jsonParser[Parser[+_]](P: Parsers[Parser]): Parser[JSON]
+```
+
 _Pg 184_: Exercise 10.13 incorrectly defines `Leaf` as a `case object`. It should be `case class`:
 
 ```Scala
