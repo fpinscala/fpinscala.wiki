@@ -45,7 +45,7 @@ See the following links:
 
 Since an algebraic data type is a type-level function involving sums and products, we can take the derivative of such a function, yielding a data structure called a [zipper](http://en.wikipedia.org/wiki/Zipper_%28data_structure%29). The zipper for a given structure is like the original structure, but with a movable "focus" or pointer into the structure. This can be used to insert, remove, and modify elements under the focus.
 
-For example, a [list zipper](http://eed3si9n.com/learning-scalaz/Zipper.html) consists of one element under focus together with two lists: one enumerating all the elements to the left of the focus, and another enumerating all the elements to the right of the focus. The focus can me moved left or right (like a zipper on a piece of clothing) and elements will move through the focus. The element under focus can then be removed or modified, and we can insert a new element by consing onto the lists to its left or right.
+For example, a [list zipper](http://eed3si9n.com/learning-scalaz/Zipper.html) consists of one element under focus together with two lists: one enumerating all the elements to the left of the focus, and another enumerating all the elements to the right of the focus. The focus can be moved left or right (like a zipper on a piece of clothing) and elements will move through the focus. The element under focus can then be removed or modified, and we can insert a new element by consing onto the lists to its left or right.
 
 #### Type inference ####
 
