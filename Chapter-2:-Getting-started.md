@@ -42,43 +42,6 @@ The idea of [Currying](http://en.wikipedia.org/wiki/Currying) is named after the
 
 Function composition in functional programming is closely related to [function composition in mathematics.](http://en.wikipedia.org/wiki/Function_composition)
 
-### Tests
-
-The tests for all public methods can be found here: [unit-tests](https://github.com/artemkorsakov/fpinscala/tree/second-edition/exercises/src/test/scala/fpinscala)
-
-There is a test for each public function written in the exercises. The test for file `package.file.scala` is in file `package.fileSuite.scala`. E.g. the test for file `fpinscala.gettingstarted.GettingStarted.scala` is in file `fpinscala.gettingstarted.GettingStartedSuite.scala`.
-
-To run a test, e.g. `test("MyProgram.abs")`, just run test method `fpinscala.gettingstarted.GettingStartedSuite.test("MyProgram.abs")`.
-
-To run all test just run command `sbt test` or `test` in sbt console.
-
-To run all test in only one Suite run command `sbt testOnly fpinscala.gettingstarted.GettingStartedSuite` or `testOnly fpinscala.gettingstarted.GettingStartedSuite` in sbt console.
-
-If a tests is successful, then output is produced like this:
-```
-[info] Tests: succeeded 34, failed 0, canceled 0, ignored 0, pending 0
-[info] All tests passed.
-``` 
-
-If any one of the test's assertions fails, then the message associated with the first such failing assertion is output. e.g. 
-
-`> testOnly fpinscala.gettingstarted.GettingStartedSuite`
-```
-...
-[info] - List.appendViaFoldRight *** FAILED ***
-[info]   Cons(1,Cons(2,Cons(3,Cons(4,Cons(1,Nil))))) did not equal Cons(1,Cons(1,Cons(2,Cons(3,Cons(4,Nil))))) (ListSuite.scala:168)
-...
-```
-
-If you run a test method before implementing the function that it tests, e.g. `incrementEach`, then you'll get output of the following form: 
-
-```
-...
-[info] - List.incrementEach *** FAILED ***
-[info]   scala.NotImplementedError: an implementation is missing
-...
-```
-
 ### FAQ
 
 ##### Are tail calls optimized if the `@annotation.tailrec` annotation isn't there?
