@@ -35,3 +35,12 @@ Baking ad hoc optimization rules like this into our data type works, but it can 
 
 ### FAQ
 
+#### The proof of map fusion seems wrong (Answer 7.7)
+The first step in the proof is substituting the identity function instead of g, which shrinks the statement to be proved and is not allowed. The error is not as obvious because two substitutions are made at once in that step, but it is still there. These kinds of substitutions are only allowed if one starts from given laws because a shrunk given is still true, while a proven shrunk statement cannot be generalized to the original one. 
+
+To illustrate the point on a simple example, using the same erroneous considerations I can prove that given `x * 0 == 0` for any x, we can get `x * 2 == x * 3` as a free theorem:
+```
+x * 2 == x * 3 // Start with statement to be proved
+0 * 2 == 0 * 3 // Substitute 0 instead of x
+0 == 0 // Simplify using given law -> both sides equal, hurra
+```
